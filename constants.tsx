@@ -33,23 +33,28 @@ export const FEATURES: FeatureItem[] = [
 export const BONUS: BonusItem[] = [
   {
     title: "Planos Mensais 2026",
-    description: "Distribuição de conteúdos, habilidades e objetivos ao longo dos meses, facilitando a visão do ano como um todo."
+    description: "Distribuição de conteúdos, habilidades e objetivos ao longo dos meses, facilitando a visão do ano como um todo.",
+    image: "https://i.imgur.com/iptXuab.png"
   },
   {
     title: "Planos Semanais",
-    description: "Plano pronto por semana, do 1º ao 5º ano, conectando o planejamento anual à rotina da sala de aula."
+    description: "Plano pronto por semana, do 1º ao 5º ano, conectando o planejamento anual à rotina da sala de aula.",
+    image: "https://i.imgur.com/4QY0mgk.png"
   },
   {
     title: "Planos Diários",
-    description: "Modelos de planos diários com campos para objetivo, conteúdo, desenvolvimento, recursos e avaliação, já ligados à BNCC."
+    description: "Modelos de planos diários com campos para objetivo, conteúdo, desenvolvimento, recursos e avaliação, já ligados à BNCC.",
+    image: "https://i.imgur.com/9lioBAN.png"
   },
   {
     title: "+500 Atividades para AEE",
-    description: "Banco de atividades variadas para o Atendimento Educacional Especializado, cobrindo áreas sensoriais, cognitivas, motoras e de linguagem."
+    description: "Banco de atividades variadas para o Atendimento Educacional Especializado, cobrindo áreas sensoriais, cognitivas, motoras e de linguagem.",
+    image: "https://i.imgur.com/i0QTFmp.png"
   },
   {
     title: "Calendário Pedagógico 2026",
-    description: "Calendário com datas importantes e quadros para acompanhar projetos, avaliações e habilidades ao longo do ano."
+    description: "Calendário com datas importantes e quadros para acompanhar projetos, avaliações e habilidades ao longo do ano.",
+    image: "https://i.imgur.com/IziBwON.png"
   }
 ];
 
@@ -114,30 +119,46 @@ export const FAQ_ITEMS: FaqItem[] = [
   }
 ];
 
-// Dados das amostras (Otimizados com w=500 para carrossel mobile/desktop)
+// Dados das amostras (Otimizados com w=800 para carrossel maior)
 export const SAMPLES = [
   {
     id: 1,
     title: "Planejamento Anual Estruturado",
     description: "Visão geral com competências e habilidades organizadas bimestralmente.",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 2,
     title: "Planos de Aula Detalhados",
     description: "Passo a passo da aula, metodologia e recursos necessários.",
-    image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 3,
     title: "Atividades com Códigos BNCC",
     description: "Folhas de atividades prontas para imprimir com o código da habilidade no cabeçalho.",
-    image: "https://images.unsplash.com/photo-1596496356938-a22e1a7296f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1596496356938-a22e1a7296f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 4,
     title: "Material de AEE",
     description: "Atividades adaptadas e inclusivas com foco no desenvolvimento cognitivo e motor.",
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   }
+];
+
+// Dados para notificação de prova social
+export const RECENT_BUYERS = [
+  { name: "Ana P.", location: "São Paulo, SP" },
+  { name: "Juliana M.", location: "Rio de Janeiro, RJ" },
+  { name: "Carla S.", location: "Belo Horizonte, MG" },
+  { name: "Patrícia L.", location: "Curitiba, PR" },
+  { name: "Fernanda R.", location: "Porto Alegre, RS" },
+  { name: "Beatriz C.", location: "Salvador, BA" },
+  { name: "Larissa T.", location: "Recife, PE" },
+  { name: "Camila O.", location: "Brasília, DF" },
+  { name: "Mariana G.", location: "Fortaleza, CE" },
+  { name: "Renata B.", location: "Goiânia, GO" },
+  { name: "Vanessa D.", location: "Manaus, AM" },
+  { name: "Tatiane F.", location: "Belém, PA" }
 ];

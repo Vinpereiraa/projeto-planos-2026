@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { 
   Check, 
@@ -27,7 +28,8 @@ import {
   TESTIMONIALS, 
   FAQ_ITEMS,
   CHECKOUT_LINK,
-  SAMPLES
+  SAMPLES,
+  RECENT_BUYERS
 } from './constants';
 
 // --- UI Components ---
@@ -129,6 +131,64 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
   );
 };
 
+// --- Sales Notification Component ---
+const SalesNotification = () => {
+  const [visible, setVisible] = useState(false);
+  const [buyer, setBuyer] = useState(RECENT_BUYERS[0]);
+
+  useEffect(() => {
+    // Função para mostrar notificação
+    const showNotification = () => {
+      // Escolher comprador aleatório
+      const randomBuyer = RECENT_BUYERS[Math.floor(Math.random() * RECENT_BUYERS.length)];
+      setBuyer(randomBuyer);
+      setVisible(true);
+
+      // Esconder após 5 segundos
+      setTimeout(() => {
+        setVisible(false);
+      }, 5000);
+    };
+
+    // Delay inicial de 5s
+    const initialTimer = setTimeout(showNotification, 5000);
+
+    // Repetir a cada 20-30s
+    const intervalTimer = setInterval(() => {
+      // Adiciona um pequeno delay aleatório extra para parecer mais natural
+      setTimeout(showNotification, Math.random() * 5000); 
+    }, 20000);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(intervalTimer);
+    };
+  }, []);
+
+  return (
+    <div 
+      className={`fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50 transition-all duration-700 transform ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'
+      }`}
+    >
+      <div className="bg-white/95 backdrop-blur-sm rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-brand-green/20 p-4 flex items-center gap-4 max-w-[300px] md:max-w-sm">
+        <div className="bg-brand-lightGreen rounded-full p-2.5 shrink-0 relative">
+           <CheckCircle className="w-5 h-5 text-brand-green" />
+           <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-brand-green rounded-full border-2 border-white animate-pulse"></span>
+        </div>
+        <div>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-0.5 flex items-center gap-1">
+             <span className="w-1.5 h-1.5 bg-brand-green rounded-full"></span> Compra verificada
+          </p>
+          <p className="text-sm text-gray-800 font-medium leading-tight">
+            <span className="font-bold text-brand-green">{buyer.name}</span> de {buyer.location} acabou de garantir o kit.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // --- Carousel Component ---
 const SamplesCarousel = () => {
   const [curr, setCurr] = useState(0);
@@ -181,7 +241,7 @@ const SamplesCarousel = () => {
 
   return (
     <div 
-      className="relative w-full max-w-sm mx-auto mt-8 md:mt-12 group select-none px-4 md:px-0"
+      className="relative w-full max-w-md md:max-w-xl mx-auto mt-8 md:mt-16 group select-none px-4 md:px-0"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -191,21 +251,26 @@ const SamplesCarousel = () => {
       <div className="absolute bottom-10 -right-10 w-32 h-32 bg-brand-green/10 rounded-full blur-2xl animate-pulse"></div>
 
       {/* Visual Cue - More subtle */}
-      <div className={`absolute inset-0 pointer-events-none flex items-center justify-center z-10 transition-opacity duration-700 md:hidden ${hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`absolute inset-0 pointer-events-none flex items-center justify-center z-20 transition-opacity duration-700 md:hidden ${hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
         <div className="bg-brand-blue/90 backdrop-blur-sm text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transform animate-bounce">
            <Hand className="w-4 h-4" />
            <span className="text-xs font-bold uppercase tracking-wider">Deslize</span>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[2rem] shadow-2xl border-4 md:border-8 border-white bg-gray-50 relative z-10 transform transition-transform">
+      {/* Paper Stack Effect */}
+      <div className="absolute top-0 left-0 w-full h-full bg-white rounded-[1.5rem] border border-gray-200 transform rotate-2 translate-y-2 z-0 shadow-sm opacity-80 scale-[0.98]"></div>
+      <div className="absolute top-0 left-0 w-full h-full bg-white rounded-[1.5rem] border border-gray-200 transform -rotate-2 translate-y-1 z-0 shadow-sm opacity-60 scale-[0.96]"></div>
+
+      <div className="overflow-hidden rounded-[1.5rem] shadow-2xl border border-gray-100 bg-white relative z-10 transform transition-transform">
         <div 
           className="flex transition-transform ease-out duration-700 will-change-transform" 
           style={{ transform: `translateX(-${curr * 100}%)` }}
         >
           {SAMPLES.map((s) => (
             <div key={s.id} className="min-w-full flex-shrink-0 relative">
-              <div className="aspect-[3/4] w-full bg-gray-100 relative overflow-hidden group">
+              {/* Aspect Ratio A4 = 210/297 = 0.707 */}
+              <div className="aspect-[210/297] w-full bg-white relative overflow-hidden group">
                 {!imagesLoaded[s.id] && (
                   <div className="absolute inset-0 flex items-center justify-center bg-gray-50 z-20">
                     <Loader2 className="w-8 h-8 md:w-10 md:h-10 text-brand-blue animate-spin opacity-50" />
@@ -216,17 +281,17 @@ const SamplesCarousel = () => {
                   alt={s.title} 
                   loading="lazy"
                   decoding="async"
-                  width="500"
-                  height="667"
+                  width="800"
+                  height="1131"
                   onLoad={() => handleImageLoad(s.id)}
-                  className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${
+                  className={`w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-[1.02] ${
                     imagesLoaded[s.id] ? 'opacity-100' : 'opacity-0'
                   }`}
                   draggable="false"
                 />
-                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-brand-blue/95 via-brand-blue/80 to-transparent p-5 md:p-6 pt-24 text-white translate-y-2 md:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-lg md:text-xl font-bold mb-1 font-hand text-brand-yellow tracking-wide">{s.title}</h3>
-                  <p className="text-xs md:text-sm opacity-90 leading-tight">{s.description}</p>
+                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-brand-blue/95 via-brand-blue/90 to-transparent p-5 md:p-8 pt-24 text-white translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-lg md:text-2xl font-bold mb-2 font-hand text-brand-yellow tracking-wide">{s.title}</h3>
+                  <p className="text-sm md:text-base opacity-90 leading-tight">{s.description}</p>
                 </div>
               </div>
             </div>
@@ -237,24 +302,24 @@ const SamplesCarousel = () => {
       {/* Navigation Buttons - Adaptive positioning */}
       <button 
         onClick={prev} 
-        className="absolute left-2 md:-left-12 top-1/2 -translate-y-1/2 p-2 md:p-3 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
+        className="absolute left-2 md:-left-16 top-1/2 -translate-y-1/2 p-3 md:p-4 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
         aria-label="Anterior"
       >
-        <ChevronLeft size={20} className="md:w-6 md:h-6 group-hover:-translate-x-0.5 transition-transform" />
+        <ChevronLeft size={24} className="md:w-6 md:h-6 group-hover:-translate-x-0.5 transition-transform" />
       </button>
       <button 
         onClick={next} 
-        className="absolute right-2 md:-right-12 top-1/2 -translate-y-1/2 p-2 md:p-3 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
+        className="absolute right-2 md:-right-16 top-1/2 -translate-y-1/2 p-3 md:p-4 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
         aria-label="Próximo"
       >
-        <ChevronRight size={20} className="md:w-6 md:h-6 group-hover:translate-x-0.5 transition-transform" />
+        <ChevronRight size={24} className="md:w-6 md:h-6 group-hover:translate-x-0.5 transition-transform" />
       </button>
 
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center gap-2 mt-8 md:mt-10">
         {SAMPLES.map((_, i) => (
           <button 
             key={i}
-            className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${curr === i ? "w-6 md:w-8 bg-brand-blue" : "w-1.5 md:w-2 bg-gray-300"}`}
+            className={`h-2 rounded-full transition-all duration-300 ${curr === i ? "w-8 bg-brand-blue" : "w-2 bg-gray-300 hover:bg-gray-400"}`}
             onClick={() => { registerInteraction(); setCurr(i); }}
             aria-label={`Ir para slide ${i + 1}`}
           />
@@ -271,6 +336,9 @@ export default function App() {
   return (
     <div className="font-sans text-gray-800 bg-slate-50 overflow-x-hidden selection:bg-brand-yellow selection:text-brand-blue">
       
+      {/* Sales Notification - Prova Social */}
+      <SalesNotification />
+
       {/* SEÇÃO 1 – HERO DE ABERTURA */}
       <div className="bg-[#0F2646] text-white pt-8 pb-12 md:pt-12 md:pb-20 px-4 relative overflow-hidden">
         {/* Background Effects */}
@@ -312,7 +380,7 @@ export default function App() {
           </div>
 
           {/* Teacher Image with Glass Frame */}
-          <div className="relative w-64 md:w-80 max-w-full mx-auto mb-8 md:mb-10 group perspective-1000">
+          <div className="relative w-80 md:w-[32rem] max-w-full mx-auto mb-8 md:mb-10 group perspective-1000">
             <div className="absolute inset-0 bg-brand-yellow rounded-[2rem] transform rotate-3 translate-y-2 group-hover:rotate-6 group-hover:translate-y-4 transition-transform duration-500 shadow-xl"></div>
             <div className="absolute inset-0 bg-brand-green rounded-[2rem] transform -rotate-3 translate-y-2 group-hover:-rotate-6 group-hover:translate-y-4 transition-transform duration-500 opacity-80"></div>
             <img 
@@ -495,30 +563,72 @@ export default function App() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 relative z-10">
           {BONUS.map((item, idx) => (
-            <Card key={idx} className="bg-white border border-gray-100 hover:border-brand-yellow/50 hover:shadow-xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-16 h-16 md:w-20 md:h-20 bg-brand-yellow/10 rounded-bl-full -mr-8 -mt-8 md:-mr-10 md:-mt-10 group-hover:scale-150 transition-transform duration-500"></div>
-              
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-base md:text-lg mb-4 md:mb-6 shadow-lg shadow-blue-900/20 group-hover:scale-110 transition-transform">
-                {idx + 1}
+            <Card key={idx} className="bg-white border border-gray-100 hover:border-brand-yellow/50 hover:shadow-2xl relative overflow-hidden group p-0 pb-6 flex flex-col h-full transition-all duration-300 hover:-translate-y-2">
+              {/* Image Showcase - Refined Presentation */}
+              <div className="aspect-square w-full bg-slate-50 relative border-b border-gray-50 p-6 flex items-center justify-center overflow-visible group-hover:bg-brand-lightBlue/5 transition-colors duration-500">
+                 
+                 {/* Decorative background circle behind image */}
+                 <div className="absolute w-32 h-32 bg-white rounded-full blur-2xl opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                 
+                 {item.image ? (
+                   <img 
+                      src={item.image} 
+                      alt={item.title} 
+                      className="w-full h-auto max-h-full object-contain drop-shadow-lg transform transition-all duration-500 group-hover:scale-105 group-hover:-rotate-1 group-hover:-translate-y-2 relative z-10 rounded-lg"
+                      loading="lazy"
+                   />
+                 ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-brand-lightBlue text-white rounded-lg">
+                      <span className="text-2xl font-bold opacity-20">Bônus {idx + 1}</span>
+                    </div>
+                 )}
+                 
+                 {/* Premium Badge */}
+                 <div className="absolute top-4 right-4 bg-gradient-to-r from-brand-yellow to-yellow-400 text-brand-blue font-bold px-4 py-1.5 text-xs rounded-full shadow-md z-20 tracking-wide transform group-hover:scale-110 transition-transform">
+                    GRÁTIS
+                 </div>
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-brand-blue mb-2 md:mb-3">{item.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {item.description}
-              </p>
+
+              <div className="p-6 md:p-8 flex flex-col flex-grow text-center">
+                <h3 className="text-lg md:text-xl font-bold text-brand-blue mb-3 group-hover:text-brand-green transition-colors">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed flex-grow">
+                  {item.description}
+                </p>
+              </div>
             </Card>
           ))}
           
-          {/* Summary Card */}
-          <div className="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl p-6 md:p-8 text-white shadow-2xl flex flex-col justify-center items-center text-center transform hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+          {/* Summary Card - Valor Inestimável */}
+          <div className="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl p-0 text-white shadow-2xl flex flex-col transition-all duration-300 relative overflow-hidden hover:-translate-y-2 group border border-blue-700">
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-            <Star className="w-12 h-12 md:w-16 md:h-16 text-brand-yellow mb-4 fill-brand-yellow animate-pulse filter drop-shadow-lg" />
-            <h3 className="text-xl md:text-2xl font-bold mb-2">Valor Inestimável</h3>
-            <p className="text-blue-100 text-xs md:text-sm mb-6 leading-relaxed">
-              Você leva um sistema completo de gestão de sala de aula pelo preço de um lanche.
-            </p>
-            <Button variant="secondary" fullWidth className="text-sm py-3 px-4">
-              GARANTIR TUDO
-            </Button>
+            
+            {/* Image for Summary */}
+            <div className="aspect-square w-full bg-blue-950/30 overflow-hidden relative p-6 flex items-center justify-center">
+               <div className="absolute w-40 h-40 bg-brand-yellow/20 rounded-full blur-3xl animate-pulse"></div>
+               <img 
+                  src="https://i.imgur.com/3xDhWzk.png" 
+                  alt="Pacote Completo" 
+                  className="w-full h-auto max-h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] transform transition-all duration-500 group-hover:scale-105 relative z-10"
+                  loading="lazy"
+               />
+               
+               <div className="absolute bottom-6 left-0 w-full flex justify-center z-20">
+                  <div className="bg-white/10 backdrop-blur-md px-4 py-1 rounded-full border border-white/20 shadow-lg">
+                     <Star className="w-5 h-5 text-brand-yellow fill-brand-yellow inline-block mr-1" />
+                     <span className="text-xs font-bold uppercase tracking-widest text-brand-yellow">Kit Completo</span>
+                  </div>
+               </div>
+            </div>
+
+            <div className="p-6 md:p-8 pt-4 text-center flex flex-col items-center flex-grow relative z-10">
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Valor Inestimável</h3>
+              <p className="text-blue-100 text-xs md:text-sm mb-6 leading-relaxed">
+                Você leva um sistema completo de gestão de sala de aula pelo preço de um lanche.
+              </p>
+              <Button variant="secondary" fullWidth className="text-sm py-3 px-4 mt-auto shadow-lg hover:shadow-brand-yellow/50">
+                GARANTIR TUDO
+              </Button>
+            </div>
           </div>
         </div>
       </Section>

@@ -9,6 +9,7 @@ export interface FeatureItem {
 export interface BonusItem {
   title: string;
   description: string;
+  image?: string;
 }
 
 export interface FaqItem {
