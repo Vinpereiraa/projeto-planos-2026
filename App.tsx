@@ -1,0 +1,791 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Check, 
+  ChevronDown, 
+  ChevronUp, 
+  Lock, 
+  Star, 
+  ShieldCheck,
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Hand,
+  Loader2,
+  Sparkles,
+  BookOpen,
+  Download,
+  FileText,
+  AlertTriangle,
+  Clock
+} from 'lucide-react';
+import { 
+  FEATURES, 
+  BONUS, 
+  AUDIENCE_CHECKLIST, 
+  DIFFERENTIATORS, 
+  TESTIMONIALS, 
+  FAQ_ITEMS,
+  CHECKOUT_LINK,
+  SAMPLES
+} from './constants';
+
+// --- UI Components ---
+
+interface ButtonProps {
+  children?: React.ReactNode;
+  variant?: 'primary' | 'secondary' | 'outline' | 'pulse';
+  className?: string;
+  onClick?: () => void;
+  fullWidth?: boolean;
+}
+
+const Button: React.FC<ButtonProps> = ({ 
+  children, 
+  variant = 'primary', 
+  className = '', 
+  onClick,
+  fullWidth = false
+}) => {
+  const baseStyles = "font-extrabold text-lg md:text-xl py-3 md:py-4 px-6 md:px-8 rounded-2xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 active:shadow-sm flex items-center justify-center gap-2 md:gap-3 uppercase tracking-wide relative overflow-hidden group";
+  
+  const variants = {
+    primary: "bg-gradient-to-r from-green-500 to-green-600 text-white shadow-green-500/30 hover:shadow-green-500/50 border-b-4 border-green-700",
+    pulse: "bg-gradient-to-r from-green-500 to-green-600 text-white shadow-green-500/30 border-b-4 border-green-700 animate-pulse",
+    secondary: "bg-brand-yellow text-brand-blue border-b-4 border-yellow-500 shadow-yellow-500/30 hover:brightness-110",
+    outline: "bg-transparent border-2 border-white text-white hover:bg-white/10"
+  };
+
+  return (
+    <a 
+      href={CHECKOUT_LINK}
+      className={`${baseStyles} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      onClick={onClick}
+    >
+      <span className="absolute top-0 left-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></span>
+      <span className="relative z-10 flex items-center gap-2 text-center leading-tight">{children}</span>
+    </a>
+  );
+};
+
+interface SectionProps {
+  children?: React.ReactNode;
+  className?: string;
+  id?: string;
+  pattern?: boolean;
+}
+
+const Section: React.FC<SectionProps> = ({ 
+  children, 
+  className = '', 
+  id = '',
+  pattern = false
+}) => (
+  <section id={id} className={`py-12 md:py-24 px-4 md:px-8 relative ${pattern ? 'bg-grid-pattern' : ''} ${className}`}>
+    <div className="max-w-6xl mx-auto relative z-10">
+      {children}
+    </div>
+  </section>
+);
+
+interface CardProps {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const Card: React.FC<CardProps> = ({ children, className = '' }) => (
+  <div className={`glass-card rounded-2xl p-6 md:p-8 transition-all duration-300 ${className}`}>
+    {children}
+  </div>
+);
+
+interface AccordionItemProps {
+  question: string;
+  answer: string;
+}
+
+const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="border border-gray-100 mb-3 md:mb-4 rounded-xl bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+      <button
+        className={`w-full py-4 px-5 md:py-5 md:px-6 text-left flex justify-between items-center focus:outline-none transition-colors duration-200 ${isOpen ? 'bg-brand-light' : 'bg-white'}`}
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span className="font-bold text-brand-blue text-base md:text-lg pr-4 leading-tight">{question}</span>
+        <div className={`p-1.5 md:p-2 rounded-full transition-colors shrink-0 ${isOpen ? 'bg-brand-blue text-white' : 'bg-gray-100 text-gray-500'}`}>
+           {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        </div>
+      </button>
+      <div 
+        className={`transition-all duration-300 ease-in-out overflow-hidden ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+      >
+        <div className="p-5 md:p-6 pt-2 text-gray-600 leading-relaxed border-t border-gray-50 text-sm md:text-base">
+          {answer}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Carousel Component ---
+const SamplesCarousel = () => {
+  const [curr, setCurr] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [imagesLoaded, setImagesLoaded] = useState<Record<number, boolean>>({});
+
+  const registerInteraction = () => {
+    if (!hasInteracted) setHasInteracted(true);
+  };
+
+  const handleImageLoad = (id: number) => {
+    setImagesLoaded(prev => ({ ...prev, [id]: true }));
+  };
+
+  const prev = () => {
+    registerInteraction();
+    setCurr((curr) => (curr === 0 ? SAMPLES.length - 1 : curr - 1));
+  };
+
+  const next = () => {
+    registerInteraction();
+    setCurr((curr) => (curr === SAMPLES.length - 1 ? 0 : curr + 1));
+  };
+
+  useEffect(() => {
+    const slideInterval = setInterval(() => {
+      setCurr((curr) => (curr === SAMPLES.length - 1 ? 0 : curr + 1));
+    }, 5000);
+    return () => clearInterval(slideInterval);
+  }, []);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    registerInteraction();
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    if (distance > 50) next();
+    if (distance < -50) prev();
+  };
+
+  return (
+    <div 
+      className="relative w-full max-w-sm mx-auto mt-8 md:mt-12 group select-none px-4 md:px-0"
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+    >
+      {/* Decorative background blobs - Adjusted opacity */}
+      <div className="absolute top-10 -left-10 w-24 h-24 bg-brand-yellow/20 rounded-full blur-2xl animate-pulse"></div>
+      <div className="absolute bottom-10 -right-10 w-32 h-32 bg-brand-green/10 rounded-full blur-2xl animate-pulse"></div>
+
+      {/* Visual Cue - More subtle */}
+      <div className={`absolute inset-0 pointer-events-none flex items-center justify-center z-10 transition-opacity duration-700 md:hidden ${hasInteracted ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="bg-brand-blue/90 backdrop-blur-sm text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transform animate-bounce">
+           <Hand className="w-4 h-4" />
+           <span className="text-xs font-bold uppercase tracking-wider">Deslize</span>
+        </div>
+      </div>
+
+      <div className="overflow-hidden rounded-[2rem] shadow-2xl border-4 md:border-8 border-white bg-gray-50 relative z-10 transform transition-transform">
+        <div 
+          className="flex transition-transform ease-out duration-700 will-change-transform" 
+          style={{ transform: `translateX(-${curr * 100}%)` }}
+        >
+          {SAMPLES.map((s) => (
+            <div key={s.id} className="min-w-full flex-shrink-0 relative">
+              <div className="aspect-[3/4] w-full bg-gray-100 relative overflow-hidden group">
+                {!imagesLoaded[s.id] && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gray-50 z-20">
+                    <Loader2 className="w-8 h-8 md:w-10 md:h-10 text-brand-blue animate-spin opacity-50" />
+                  </div>
+                )}
+                <img 
+                  src={s.image} 
+                  alt={s.title} 
+                  loading="lazy"
+                  decoding="async"
+                  width="500"
+                  height="667"
+                  onLoad={() => handleImageLoad(s.id)}
+                  className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${
+                    imagesLoaded[s.id] ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  draggable="false"
+                />
+                <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-brand-blue/95 via-brand-blue/80 to-transparent p-5 md:p-6 pt-24 text-white translate-y-2 md:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-lg md:text-xl font-bold mb-1 font-hand text-brand-yellow tracking-wide">{s.title}</h3>
+                  <p className="text-xs md:text-sm opacity-90 leading-tight">{s.description}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Navigation Buttons - Adaptive positioning */}
+      <button 
+        onClick={prev} 
+        className="absolute left-2 md:-left-12 top-1/2 -translate-y-1/2 p-2 md:p-3 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
+        aria-label="Anterior"
+      >
+        <ChevronLeft size={20} className="md:w-6 md:h-6 group-hover:-translate-x-0.5 transition-transform" />
+      </button>
+      <button 
+        onClick={next} 
+        className="absolute right-2 md:-right-12 top-1/2 -translate-y-1/2 p-2 md:p-3 rounded-full bg-white/80 md:bg-white text-brand-blue shadow-lg hover:shadow-xl hover:scale-110 active:scale-95 transition-all z-20 group border border-gray-100 backdrop-blur-sm"
+        aria-label="Próximo"
+      >
+        <ChevronRight size={20} className="md:w-6 md:h-6 group-hover:translate-x-0.5 transition-transform" />
+      </button>
+
+      <div className="flex justify-center gap-2 mt-6">
+        {SAMPLES.map((_, i) => (
+          <button 
+            key={i}
+            className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${curr === i ? "w-6 md:w-8 bg-brand-blue" : "w-1.5 md:w-2 bg-gray-300"}`}
+            onClick={() => { registerInteraction(); setCurr(i); }}
+            aria-label={`Ir para slide ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// --- Main App Component ---
+
+export default function App() {
+  
+  return (
+    <div className="font-sans text-gray-800 bg-slate-50 overflow-x-hidden selection:bg-brand-yellow selection:text-brand-blue">
+      
+      {/* SEÇÃO 1 – HERO DE ABERTURA */}
+      <div className="bg-[#0F2646] text-white pt-8 pb-12 md:pt-12 md:pb-20 px-4 relative overflow-hidden">
+        {/* Background Effects */}
+        <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,_rgba(37,99,235,0.4),transparent_70%)]"></div>
+        <div className="absolute top-20 right-10 w-64 h-64 bg-brand-yellow/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-20 left-10 w-48 h-48 bg-brand-green/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        
+        <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs md:text-sm font-semibold mb-6 md:mb-8 shadow-lg animate-fade-in-up">
+            <span className="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+            <span className="text-brand-yellow tracking-wide uppercase">Atualizado 2026</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 md:mb-6 leading-tight tracking-tight drop-shadow-xl max-w-3xl">
+            Chega de sofrer para montar <br/>
+            <span className="relative inline-block mt-1 md:mt-2">
+              <span className="relative z-10 text-brand-yellow font-hand transform -rotate-2 inline-block">planos de aula</span>
+              <span className="absolute bottom-1 md:bottom-2 left-0 w-full h-2 md:h-3 bg-brand-blue/50 -z-0 blur-sm rounded-full"></span>
+            </span>
+            <span className="ml-2 md:ml-3">em 2026!</span>
+          </h1>
+          
+          <p className="text-base sm:text-lg md:text-2xl text-blue-100 mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed font-light px-4">
+            Tenha o ano letivo <strong className="font-semibold text-white">inteiro planejado</strong>, com planos anuais, mensais, semanais e diários alinhados à BNCC.
+          </p>
+          
+          {/* Feature Pills */}
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 md:mb-10 px-2">
+             {[
+                "Planos Anuais e Bimestrais",
+                "Atividades com Códigos BNCC",
+                "+500 Atividades AEE"
+             ].map((text, i) => (
+               <div key={i} className="flex items-center gap-1.5 md:gap-2 bg-white/5 backdrop-blur-md px-3 py-2 md:px-5 md:py-2.5 rounded-xl border border-white/10 hover:bg-white/10 hover:border-brand-yellow/50 transition-all duration-300 cursor-default shadow-sm group">
+                  <CheckCircle className="text-brand-yellow w-4 h-4 md:w-5 md:h-5 shrink-0 group-hover:scale-110 transition-transform" /> 
+                  <span className="font-medium text-xs md:text-base">{text}</span>
+               </div>
+             ))}
+          </div>
+
+          {/* Teacher Image with Glass Frame */}
+          <div className="relative w-64 md:w-80 max-w-full mx-auto mb-8 md:mb-10 group perspective-1000">
+            <div className="absolute inset-0 bg-brand-yellow rounded-[2rem] transform rotate-3 translate-y-2 group-hover:rotate-6 group-hover:translate-y-4 transition-transform duration-500 shadow-xl"></div>
+            <div className="absolute inset-0 bg-brand-green rounded-[2rem] transform -rotate-3 translate-y-2 group-hover:-rotate-6 group-hover:translate-y-4 transition-transform duration-500 opacity-80"></div>
+            <img 
+              src="https://i.imgur.com/8BeosJr.png" 
+              alt="Professora Feliz com o Planejamento" 
+              className="relative rounded-[2rem] shadow-2xl border-4 border-white/90 w-full aspect-square object-cover object-top transform transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="eager"
+            />
+             {/* Floating Badge */}
+             <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-white p-3 md:p-4 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.2)] flex items-center gap-3 animate-bounce-slow max-w-[150px] md:max-w-[180px] text-left border border-gray-100 z-20">
+                <div className="bg-green-100 p-1.5 md:p-2 rounded-full shrink-0">
+                  <BookOpen className="text-green-600 w-5 h-5 md:w-6 md:h-6" />
+                </div>
+                <div>
+                  <p className="text-[10px] md:text-xs text-gray-500 font-bold uppercase">Formato</p>
+                  <p className="font-bold text-gray-800 text-xs md:text-sm leading-tight">100% Editável (Word)</p>
+                </div>
+             </div>
+          </div>
+
+          {/* CTA Button Area */}
+          <div className="flex flex-col items-center gap-3 md:gap-4 relative z-20 mt-4 md:mt-8 w-full px-4">
+            <Button variant="primary" className="w-full md:w-auto text-lg md:text-xl px-8 py-4 md:px-12 md:py-5 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.5)]">
+              QUERO MEU KIT 2026 AGORA
+            </Button>
+            <p className="text-xs md:text-sm text-blue-200/80 flex items-center gap-1.5 font-medium">
+              <Lock size={12} className="text-brand-yellow" /> Acesso imediato enviado por e-mail
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* SEÇÃO 2 – CONTEXTO / DOR x SOLUÇÃO (Versão Cirúrgica) */}
+      <Section className="bg-slate-50 relative overflow-hidden">
+        {/* Animated Background Elements */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-red-100/40 rounded-full blur-3xl animate-float -z-10"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-100/30 rounded-full blur-3xl animate-float -z-10" style={{ animationDelay: '3s' }}></div>
+
+        <div className="text-center mb-12 md:mb-16 max-w-4xl mx-auto">
+           <span className="font-bold text-red-500 tracking-widest uppercase text-xs md:text-sm bg-red-50 px-3 py-1 rounded-full border border-red-100">Pare o ciclo da exaustão</span>
+           <h2 className="text-3xl md:text-5xl font-black text-brand-blue mt-4 leading-tight">
+              Seu domingo à noite não deveria ser para <span className="relative inline-block text-red-600"><span className="absolute inset-0 bg-red-100 transform -skew-y-2 rounded -z-10"></span>planejar aulas</span>.
+           </h2>
+           <p className="text-gray-600 mt-6 text-lg md:text-xl leading-relaxed font-medium">
+              Você ama ensinar, mas a burocracia está roubando o tempo que deveria ser seu e da sua família.
+           </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch max-w-5xl mx-auto">
+          
+          {/* Card DOR (Pain) */}
+          <div className="bg-white p-6 md:p-8 rounded-3xl border border-red-100 shadow-sm relative group hover:border-red-200 hover:shadow-md transition-all">
+             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-red-50 border border-red-100 p-3 rounded-2xl shadow-sm">
+                <AlertTriangle className="text-red-500 w-6 h-6 md:w-8 md:h-8" />
+             </div>
+             <h3 className="text-center font-bold text-gray-400 uppercase tracking-widest text-xs md:text-sm mb-6 mt-4">Realidade Atual</h3>
+             <ul className="space-y-4 md:space-y-6">
+                <li className="flex gap-4 items-start opacity-80">
+                   <Clock className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
+                   <p className="text-gray-600 text-sm md:text-base leading-snug">Horas gastas procurando habilidades e códigos na BNCC PDF.</p>
+                </li>
+                <li className="flex gap-4 items-start opacity-80">
+                   <FileText className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
+                   <p className="text-gray-600 text-sm md:text-base leading-snug">Copiar e colar interminável para montar tabelas semanais.</p>
+                </li>
+                <li className="flex gap-4 items-start opacity-80">
+                   <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
+                   <p className="text-gray-600 text-sm md:text-base leading-snug">Pressão e insegurança constante se o plano está realmente "certo".</p>
+                </li>
+             </ul>
+          </div>
+
+          {/* Card SOLUÇÃO (Gain) */}
+          <div className="bg-white p-6 md:p-8 rounded-3xl border-2 border-green-500 shadow-2xl relative transform md:-translate-y-4 hover:-translate-y-5 transition-transform duration-300">
+             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-green-500 border-4 border-white p-3 rounded-2xl shadow-lg ring-4 ring-green-50">
+                <Sparkles className="text-white w-6 h-6 md:w-8 md:h-8 animate-pulse" />
+             </div>
+             <div className="absolute top-4 right-4 animate-bounce-slow">
+                <span className="bg-green-100 text-green-700 text-[10px] md:text-xs font-bold px-2 py-1 rounded-md uppercase border border-green-200">Desejado</span>
+             </div>
+             
+             <h3 className="text-center font-bold text-brand-blue uppercase tracking-widest text-xs md:text-sm mb-6 mt-4">Com o Kit 2026</h3>
+             <ul className="space-y-4 md:space-y-6">
+                <li className="flex gap-4 items-start">
+                   <div className="bg-green-100 p-1.5 rounded-full shrink-0"><Check className="w-4 h-4 text-green-600 stroke-[3]" /></div>
+                   <div>
+                      <strong className="block text-brand-blue text-base md:text-lg mb-0.5">Liberdade Real</strong>
+                      <p className="text-gray-500 text-xs md:text-sm leading-snug">Seu planejamento pronto em minutos, não dias.</p>
+                   </div>
+                </li>
+                <li className="flex gap-4 items-start">
+                   <div className="bg-green-100 p-1.5 rounded-full shrink-0"><Check className="w-4 h-4 text-green-600 stroke-[3]" /></div>
+                   <div>
+                      <strong className="block text-brand-blue text-base md:text-lg mb-0.5">Blindagem Pedagógica</strong>
+                      <p className="text-gray-500 text-xs md:text-sm leading-snug">Segurança total ao entregar documentos à coordenação.</p>
+                   </div>
+                </li>
+                <li className="flex gap-4 items-start">
+                   <div className="bg-green-100 p-1.5 rounded-full shrink-0"><Check className="w-4 h-4 text-green-600 stroke-[3]" /></div>
+                   <div>
+                      <strong className="block text-brand-blue text-base md:text-lg mb-0.5">Tempo de Qualidade</strong>
+                      <p className="text-gray-500 text-xs md:text-sm leading-snug">Finais de semana livres para você e sua família.</p>
+                   </div>
+                </li>
+             </ul>
+             <div className="mt-8 pt-6 border-t border-gray-100 text-center">
+                <p className="font-hand text-xl md:text-2xl text-brand-green">
+                   "É só baixar, adaptar e aplicar."
+                </p>
+             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* SEÇÃO 3 – O QUE VOCÊ VAI RECEBER */}
+      <Section id="conteudo" className="bg-[#0B5D3B] text-white relative mt-8 md:mt-12" pattern>
+        {/* Subtle Glow */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent animate-pulse pointer-events-none"></div>
+
+        <div className="text-center mb-12 relative z-10 pt-12 md:pt-20">
+          <span className="font-hand text-brand-yellow text-xl md:text-3xl rotate-2 inline-block mb-2">O que tem na caixa?</span>
+          <h2 className="text-3xl md:text-5xl font-black mb-4">Um pacote completo</h2>
+          <p className="text-green-100 text-base md:text-lg max-w-2xl mx-auto px-4">Tudo o que você precisa para lecionar com tranquilidade e segurança pedagógica.</p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 relative z-10 pb-12">
+          {FEATURES.map((feature, idx) => (
+            <div key={idx} className="group bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 hover:bg-white/20 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transition-all duration-300">
+              <div className="w-12 h-12 md:w-14 md:h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-4 md:mb-6 text-brand-yellow group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-inner">
+                <feature.icon size={24} className="md:w-7 md:h-7" />
+              </div>
+              <h3 className="text-lg md:text-xl font-bold mb-3 tracking-tight">{feature.title}</h3>
+              <p className="text-green-50 leading-relaxed text-sm opacity-90">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center relative z-10 pb-16 md:pb-24">
+          <Button variant="secondary" className="w-full md:w-auto px-12 py-5 shadow-xl">
+            SIM, QUERO ESSE PACOTE
+          </Button>
+        </div>
+      </Section>
+
+      {/* SEÇÃO DE AMOSTRAS (CARROSSEL) */}
+      <Section id="amostras" className="bg-white pb-16 pt-12">
+        <div className="text-center mb-8">
+          <div className="inline-flex justify-center items-center gap-2 px-4 py-1 rounded-full bg-blue-50 text-brand-blue font-bold text-xs md:text-sm mb-4 uppercase tracking-wider">
+             <Eye size={14} /> Espiada Exclusiva
+          </div>
+          <h2 className="text-2xl md:text-4xl font-black text-brand-blue mb-4">
+            Veja o material por dentro
+          </h2>
+          <p className="text-sm md:text-base text-gray-500 max-w-xl mx-auto px-4">
+            Design limpo, organizado e profissional. Tudo pronto para você imprimir ou editar.
+          </p>
+        </div>
+        
+        <SamplesCarousel />
+        
+        <div className="text-center mt-8 md:mt-12 text-xs md:text-sm text-gray-400 font-medium">
+          *Imagens ilustrativas. O material é 100% digital.
+        </div>
+      </Section>
+
+      {/* SEÇÃO 4 – BÔNUS */}
+      <Section id="bonus" className="bg-gray-50 border-t border-dashed border-gray-200 relative overflow-hidden">
+        {/* Floating Shapes */}
+        <div className="absolute top-20 left-10 w-20 h-20 bg-brand-yellow/10 rounded-full animate-float -z-0"></div>
+        <div className="absolute bottom-40 right-10 w-32 h-32 bg-brand-blue/5 rounded-lg rotate-12 animate-float -z-0" style={{ animationDelay: '1.5s' }}></div>
+
+        <div className="text-center mb-10 md:mb-16 relative z-10">
+          <h2 className="text-2xl md:text-5xl font-black text-brand-blue mb-3 md:mb-4">
+            <span className="text-brand-green">+5 Bônus</span> Exclusivos
+          </h2>
+          <p className="text-lg md:text-xl text-gray-600 font-hand">Para deixar seu 2026 totalmente organizado</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 relative z-10">
+          {BONUS.map((item, idx) => (
+            <Card key={idx} className="bg-white border border-gray-100 hover:border-brand-yellow/50 hover:shadow-xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-16 h-16 md:w-20 md:h-20 bg-brand-yellow/10 rounded-bl-full -mr-8 -mt-8 md:-mr-10 md:-mt-10 group-hover:scale-150 transition-transform duration-500"></div>
+              
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-base md:text-lg mb-4 md:mb-6 shadow-lg shadow-blue-900/20 group-hover:scale-110 transition-transform">
+                {idx + 1}
+              </div>
+              <h3 className="text-lg md:text-xl font-bold text-brand-blue mb-2 md:mb-3">{item.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {item.description}
+              </p>
+            </Card>
+          ))}
+          
+          {/* Summary Card */}
+          <div className="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl p-6 md:p-8 text-white shadow-2xl flex flex-col justify-center items-center text-center transform hover:-translate-y-2 transition-all duration-300 relative overflow-hidden">
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            <Star className="w-12 h-12 md:w-16 md:h-16 text-brand-yellow mb-4 fill-brand-yellow animate-pulse filter drop-shadow-lg" />
+            <h3 className="text-xl md:text-2xl font-bold mb-2">Valor Inestimável</h3>
+            <p className="text-blue-100 text-xs md:text-sm mb-6 leading-relaxed">
+              Você leva um sistema completo de gestão de sala de aula pelo preço de um lanche.
+            </p>
+            <Button variant="secondary" fullWidth className="text-sm py-3 px-4">
+              GARANTIR TUDO
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* SEÇÃO 5 – PARA QUEM É */}
+      <Section className="bg-[#0F2646] text-white overflow-hidden relative" pattern>
+        <div className="absolute -left-20 top-20 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+        
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center relative z-10">
+          <div className="order-2 md:order-1 relative px-4 md:px-0">
+             <div className="absolute inset-0 bg-brand-yellow rounded-[2rem] md:rounded-[3rem] rotate-6 translate-y-4 blur-sm opacity-50"></div>
+             <img 
+               src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&w=800&q=80" 
+               alt="Professora planejando" 
+               className="relative rounded-[2rem] md:rounded-[3rem] shadow-2xl border-4 border-white/20 rotate-0 hover:-rotate-1 transition duration-500 z-10"
+               loading="lazy"
+             />
+             {/* Floating Checklist Badge */}
+             <div className="absolute bottom-6 -left-2 md:bottom-10 md:-left-10 bg-white text-brand-blue p-3 md:p-4 rounded-xl shadow-xl z-20 flex items-center gap-3 animate-float max-w-[140px] md:max-w-none border border-gray-200">
+                <div className="bg-green-100 p-1.5 md:p-2 rounded-full shrink-0"><CheckCircle size={20} className="text-green-600 md:w-6 md:h-6" /></div>
+                <div>
+                   <p className="font-bold text-sm md:text-lg">100% BNCC</p>
+                   <p className="text-[10px] md:text-xs text-gray-500">Garantido</p>
+                </div>
+             </div>
+          </div>
+          
+          <div className="order-1 md:order-2">
+            <h2 className="text-2xl md:text-4xl font-black mb-6 md:mb-8 leading-tight">
+              Para quem foi criado o <br/><span className="text-brand-yellow">Kit 2026</span>?
+            </h2>
+            <div className="space-y-3 md:space-y-4">
+              {AUDIENCE_CHECKLIST.map((item, idx) => (
+                <div key={idx} className="flex gap-3 md:gap-4 p-3 md:p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors duration-300 items-start">
+                  <div className="bg-green-500 rounded-full p-1 h-5 w-5 md:h-6 md:w-6 flex items-center justify-center shrink-0 shadow-lg shadow-green-500/30 mt-0.5">
+                    <Check size={12} className="text-white stroke-[3] md:w-3.5 md:h-3.5" />
+                  </div>
+                  <span className="text-sm md:text-lg text-blue-50 font-medium leading-snug">{item}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8">
+              <p className="font-hand text-xl md:text-2xl text-brand-yellow">
+                "Se você marcou pelo menos um desses pontos, esse kit é para você!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* SEÇÃO 6 – DIFERENCIAIS */}
+      <Section className="bg-white">
+        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-10 md:mb-16">
+          Por que somos a <span className="bg-brand-yellow/20 px-2 rounded">melhor escolha</span>?
+        </h2>
+        <div className="grid md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto">
+          {DIFFERENTIATORS.map((item, idx) => (
+             <div key={idx} className="flex items-center gap-4 md:gap-5 p-5 md:p-6 bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-100 hover:border-brand-blue/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+                <div className="bg-brand-lightBlue text-white w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                  <Star size={20} className="fill-brand-yellow text-brand-yellow md:w-6 md:h-6" />
+                </div>
+                <p className="font-semibold text-gray-700 text-sm md:text-lg leading-snug">{item}</p>
+             </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* SEÇÃO 7 – COMO FUNCIONA */}
+      <Section className="bg-slate-50 border-t border-gray-200 relative">
+         <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none"></div>
+         <h2 className="text-2xl md:text-3xl font-black text-center text-brand-blue mb-10 md:mb-16 relative z-10">3 Passos para sua Liberdade</h2>
+         
+         <div className="grid md:grid-cols-3 gap-8 relative max-w-5xl mx-auto">
+            {/* Connecting Line (Desktop) */}
+            <div className="hidden md:block absolute top-12 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gray-300 to-transparent border-t-2 border-dashed border-gray-300 z-0"></div>
+            
+            {[
+               { title: "Garanta o Acesso", desc: "Pagamento seguro e rápido.", icon: Lock },
+               { title: "Receba no E-mail", desc: "Acesso imediato aos arquivos.", icon: Download },
+               { title: "Baixe e Aplique", desc: "Adapte e use em minutos.", icon: FileText }
+            ].map((step, i) => (
+              <div key={i} className="relative z-10 flex flex-col items-center text-center group">
+                 <div className="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center shadow-xl border-4 border-gray-50 mb-4 md:mb-6 group-hover:scale-110 group-hover:border-brand-green transition-all duration-300">
+                    <div className="bg-brand-green w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center text-white">
+                      <step.icon size={24} className="md:w-8 md:h-8" />
+                    </div>
+                 </div>
+                 <h3 className="font-bold text-lg md:text-xl mb-1 md:mb-2 text-brand-blue">{step.title}</h3>
+                 <p className="text-gray-500 text-sm md:text-base max-w-[200px]">{step.desc}</p>
+              </div>
+            ))}
+         </div>
+         
+         <div className="mt-12 md:mt-16 text-center relative z-10">
+            <Button variant="primary" className="shadow-2xl w-full md:w-auto">QUERO COMEÇAR 2026 JÁ PLANEJADA</Button>
+         </div>
+      </Section>
+
+      {/* SEÇÃO 8 – PROVA SOCIAL */}
+      <Section className="bg-brand-blue text-white relative overflow-hidden" pattern>
+        {/* Floating Particles */}
+        <div className="absolute top-10 left-20 w-4 h-4 bg-brand-yellow/30 rounded-full animate-float"></div>
+        <div className="absolute bottom-20 right-20 w-6 h-6 bg-white/10 rounded-full animate-float" style={{ animationDelay: '2s' }}></div>
+
+        <h2 className="text-2xl md:text-4xl font-black text-center mb-10 md:mb-16 relative z-10">
+          Quem usa, <span className="text-brand-yellow">recomenda</span>
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8 relative z-10">
+          {TESTIMONIALS.map((testimonial, idx) => (
+            <div key={idx} className="bg-white/10 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-white/10 relative hover:-translate-y-2 transition-transform duration-300 flex flex-col h-full">
+              <div className="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-brand-yellow text-brand-blue w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full font-serif text-3xl md:text-4xl shadow-lg">"</div>
+              <p className="text-blue-50 italic mb-6 text-base md:text-lg font-light leading-relaxed flex-grow">"{testimonial.text}"</p>
+              <div className="flex items-center gap-4 border-t border-white/10 pt-6">
+                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white text-brand-blue rounded-full flex items-center justify-center font-bold text-lg md:text-xl shadow-md shrink-0">
+                    {testimonial.name.charAt(0)}
+                 </div>
+                 <div>
+                    <p className="font-bold text-white text-base md:text-lg">{testimonial.name}</p>
+                    <p className="text-xs md:text-sm text-brand-yellow uppercase tracking-wider font-semibold">{testimonial.role}</p>
+                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* SEÇÃO 9 – OFERTA FINAL */}
+      <Section id="oferta" className="bg-white pt-16 pb-16 md:pt-24 md:pb-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white rounded-[2rem] md:rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 overflow-hidden relative">
+            
+            {/* Header Oferta */}
+            <div className="bg-[#0F2646] p-8 md:p-10 text-center relative overflow-hidden">
+               <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+               {/* Fixed Skew to avoid covering text on mobile */}
+               <div className="absolute -bottom-10 left-0 w-full h-20 bg-white transform -skew-y-2 z-10 origin-bottom-right"></div>
+               
+               <h2 className="text-2xl md:text-4xl font-black text-white relative z-20 mb-2">Oferta Especial</h2>
+               <p className="text-brand-yellow font-hand text-lg md:text-xl relative z-20">Comece o ano com o pé direito!</p>
+            </div>
+
+            <div className="p-6 md:p-12 pt-4 grid md:grid-cols-2 gap-8 md:gap-10 items-center relative z-20">
+               <div className="space-y-2 order-2 md:order-1">
+                  <h3 className="font-bold text-gray-400 text-xs md:text-sm uppercase tracking-widest mb-4">Você recebe tudo isso:</h3>
+                  <ul className="space-y-3 md:space-y-4">
+                    {FEATURES.map((f, i) => (
+                      <li key={i} className="flex items-start gap-3 text-gray-700 font-medium text-sm md:text-base">
+                        <CheckCircle className="text-green-500 shrink-0 mt-0.5" size={18} /> 
+                        <span>{f.title}</span>
+                      </li>
+                    ))}
+                    {BONUS.map((b, i) => (
+                      <li key={i} className="flex items-start gap-3 text-gray-500 text-xs md:text-sm">
+                         <Check className="text-green-500 shrink-0 mt-0.5" size={14} /> 
+                         <span>{b.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+               </div>
+
+               {/* Pricing Box */}
+               <div className="bg-green-50/50 p-6 md:p-8 rounded-3xl border-2 border-dashed border-green-200 text-center flex flex-col items-center hover:bg-green-50 transition-colors order-1 md:order-2">
+                  <span className="text-gray-400 font-medium text-xs md:text-sm line-through mb-1">De R$ 197,90</span>
+                  <div className="flex items-center justify-center gap-1 mb-4">
+                    <span className="text-xl md:text-2xl font-bold text-brand-green mt-2">12x de</span>
+                    <span className="text-5xl md:text-6xl font-black text-brand-green tracking-tighter">4,79</span>
+                  </div>
+                  <p className="text-gray-500 text-xs md:text-sm mb-6 bg-white px-3 py-1 rounded-full shadow-sm border border-gray-100">ou R$ 47,90 à vista</p>
+                  
+                  <Button fullWidth variant="pulse" className="shadow-green-300 py-3 md:py-4 text-lg">
+                    QUERO MEU ACESSO
+                  </Button>
+                  
+                  <div className="flex justify-center gap-4 mt-6 opacity-60 grayscale hover:grayscale-0 transition-all">
+                     <div className="flex items-center gap-1 text-[10px] text-gray-500 uppercase font-bold">
+                        <ShieldCheck size={14} /> Compra Segura
+                     </div>
+                     <div className="flex items-center gap-1 text-[10px] text-gray-500 uppercase font-bold">
+                        <Lock size={14} /> Dados Protegidos
+                     </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* SEÇÃO 11 – GARANTIA */}
+      <Section className="bg-gray-50">
+         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-10 bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-gray-100">
+            <div className="shrink-0 relative">
+               <div className="absolute inset-0 bg-brand-green blur-2xl opacity-20 rounded-full"></div>
+               <div className="relative w-28 h-28 md:w-36 md:h-36 bg-[#0B5D3B] rounded-full border-[6px] border-white shadow-xl flex flex-col items-center justify-center text-white transform rotate-[-5deg] hover:rotate-0 transition-transform duration-500">
+                  <span className="text-4xl md:text-5xl font-black">7</span>
+                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Dias de<br/>Garantia</span>
+               </div>
+            </div>
+            <div className="text-center md:text-left space-y-4">
+               <h3 className="text-2xl md:text-3xl font-black text-brand-blue">Risco Zero para você</h3>
+               <p className="text-gray-600 leading-relaxed text-base md:text-lg">
+                  Se você não gostar do material, não se adaptar ou achar que não valeu a pena, nós devolvemos <strong>100% do seu dinheiro</strong>. Basta enviar um único e-mail. Sem letras miúdas.
+               </p>
+            </div>
+         </div>
+      </Section>
+
+      {/* SEÇÃO 12 – SOBRE O AUTOR */}
+      <Section className="bg-white">
+        <div className="max-w-4xl mx-auto text-center md:text-left flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+            <div className="relative group cursor-pointer shrink-0">
+               <div className="absolute inset-0 bg-brand-yellow rounded-full translate-x-2 translate-y-2 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform"></div>
+               <div className="w-40 h-40 md:w-48 md:h-48 bg-gray-200 rounded-full shrink-0 overflow-hidden border-4 border-white shadow-xl relative z-10">
+                 <img 
+                   src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" 
+                   alt="Foto da Autora" 
+                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                   loading="lazy"
+                 />
+               </div>
+            </div>
+            <div className="space-y-4 md:space-y-6">
+               <h2 className="text-2xl md:text-3xl font-black text-brand-blue">Quem preparou esse material?</h2>
+               <div className="text-gray-600 leading-relaxed space-y-3 md:space-y-4 text-base md:text-lg">
+                  <p>
+                     Olá! Somos a <strong>Equipe Pedagógica BNCC na Prática</strong>.
+                  </p>
+                  <p>
+                     Reunimos pedagogos com mais de 10 anos de chão de escola. Sabemos que a teoria é linda, mas a prática exige tempo que muitas vezes não temos.
+                  </p>
+                  <p>
+                     Nosso propósito é simples: <strong>devolver o tempo do professor</strong>. Criamos materiais que nós mesmos gostaríamos de usar: práticos, editáveis e rigorosamente alinhados à lei.
+                  </p>
+               </div>
+            </div>
+        </div>
+      </Section>
+
+      {/* SEÇÃO 13 – FAQ */}
+      <Section className="bg-slate-50 border-t border-gray-200">
+        <h2 className="text-2xl md:text-3xl font-black text-center text-brand-blue mb-8 md:mb-12">Dúvidas Frequentes</h2>
+        <div className="max-w-2xl mx-auto space-y-3 md:space-y-4">
+          {FAQ_ITEMS.map((faq, idx) => (
+            <AccordionItem key={idx} question={faq.question} answer={faq.answer} />
+          ))}
+        </div>
+        <div className="text-center mt-12 md:mt-16 pb-8 md:pb-12">
+           <p className="text-gray-500 mb-6 font-medium text-base md:text-lg">Você não tem nada a perder.</p>
+           <Button variant="primary" className="px-8 py-3 md:px-10 md:py-4 text-lg shadow-xl hover:shadow-2xl w-full md:w-auto">
+              QUERO GARANTIR MEU KIT AGORA
+           </Button>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="bg-[#0F2646] text-slate-400 py-10 md:py-12 text-center text-xs md:text-sm border-t border-slate-800">
+         <div className="max-w-6xl mx-auto px-4">
+            <div className="flex justify-center mb-6 md:mb-8">
+               <BookOpen className="text-brand-yellow w-6 h-6 md:w-8 md:h-8 opacity-50" />
+            </div>
+            <p className="mb-4 text-slate-300">© 2026 Kit Planos de Aula. Todos os direitos reservados.</p>
+            
+            <p className="mt-8 text-[10px] md:text-xs opacity-40 max-w-lg mx-auto leading-relaxed">
+               Este site não possui vínculo institucional com o Ministério da Educação. O material é uma produção independente baseada nas diretrizes públicas da BNCC.
+            </p>
+         </div>
+      </footer>
+
+    </div>
+  );
+}
