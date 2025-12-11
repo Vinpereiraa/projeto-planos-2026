@@ -1,0 +1,28 @@
+/* Local Fonts */
+/* Local Fonts imported in index.tsx */
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .wave-separator {
+    @apply absolute bottom-0 left-0 w-full overflow-hidden leading-[0] rotate-180;
+  }
+  
+  .wave-separator svg {
+    @apply relative block w-[calc(137%+1.3px)] h-[60px] md:h-[120px];
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
