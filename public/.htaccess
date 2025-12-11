@@ -1,6 +1,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /planos-de-aula/
+  # Map favicon.ico to the SVG favicon to avoid 404s
+  RewriteRule ^favicon\.ico$ /planos-de-aula/favicon.svg [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
