@@ -217,8 +217,8 @@ export const PLANS = [
   {
     id: "essential",
     title: "Kit Essencial 2026",
-    price: "29,90",
-    installmentPrice: "2,99",
+    price: "19,90",
+    installmentPrice: "1,79",
     description:
       "Para quem quer apenas o planejamento anual e bimestral obrigatório.",
     highlight: false,
@@ -237,13 +237,13 @@ export const PLANS = [
       "Bônus Exclusivos",
     ],
     ctaText: "QUERO APENAS O BÁSICO",
-    checkoutLink: "https://checkout.doppus.app/02730405",
+    checkoutLink: "https://chekoutpay.shop/checkout/planos-de-aula-mj4ujgmj",
   },
   {
     id: "complete",
     title: "Kit Completo 2026",
-    price: "47,90",
-    installmentPrice: "4,79",
+    price: "29,90",
+    installmentPrice: "2,79",
     description: "A escolha favorita de 97% das professoras. O pacote total.",
     highlight: true,
     features: [
@@ -255,6 +255,6 @@ export const PLANS = [
       "Bônus Exclusivos Extras",
     ],
     ctaText: "QUERO ACESSO TOTAL + BÔNUS",
-    checkoutLink: "https://checkout.doppus.app/57596792",
+    checkoutLink: "https://chekoutpay.shop/checkout/planos-de-aula",
   },
 ];
