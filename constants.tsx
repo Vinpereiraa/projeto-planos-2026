@@ -237,7 +237,7 @@ export const PLANS = [
       "Bônus Exclusivos",
     ],
     ctaText: "QUERO APENAS O BÁSICO",
-    checkoutLink: "https://chekoutpay.shop/checkout/planos-de-aula-mj4ujgmj",
+    checkoutLink: "https://chekoutpay.com.br/checkout/planos-de-aula-mj4ujgmj",
   },
   {
     id: "complete",
@@ -255,6 +255,6 @@ export const PLANS = [
       "Bônus Exclusivos Extras",
     ],
     ctaText: "QUERO ACESSO TOTAL + BÔNUS",
-    checkoutLink: "https://chekoutpay.shop/checkout/planos-de-aula",
+    checkoutLink: "https://chekoutpay.com.br/checkout/planos-de-aula",
   },
 ];
