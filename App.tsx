@@ -352,25 +352,24 @@ const SalesNotification = () => {
       }`}
     >
       <div className="relative">
-        <div className="absolute -inset-2 rounded-2xl bg-gradient-to-r from-brand-green/20 via-brand-yellow/20 to-brand-blue/20 blur-xl -z-10"></div>
+        <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-brand-green/10 via-brand-yellow/10 to-brand-blue/10 blur-md -z-10"></div>
         <div
           role="status"
           aria-live="polite"
-          className="bg-white/90 backdrop-blur-xl rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.18)] border border-white/20 ring-1 ring-brand-green/20 px-5 py-4 flex items-center gap-4 max-w-[320px] md:max-w-sm"
+          className="bg-white/95 backdrop-blur-md rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 ring-1 ring-gray-50 px-3 py-2.5 flex items-center gap-3 max-w-[260px] md:max-w-[300px]"
         >
           <div className="relative shrink-0">
-            <div className="bg-brand-lightGreen rounded-full p-2.5 shadow-inner">
-              <CheckCircle className="w-5 h-5 text-brand-green" />
+            <div className="bg-green-50 rounded-full p-1.5 shadow-sm">
+              <CheckCircle className="w-3.5 h-3.5 text-brand-green" />
             </div>
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-brand-green rounded-full border-2 border-white animate-pulse"></span>
           </div>
           <div className="flex-1">
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 bg-brand-green rounded-full"></span>
-              Compra verificada
+            <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide mb-0.5 flex items-center gap-1">
+              <span className="w-1 h-1 bg-brand-green rounded-full"></span>
+              Compra recente
             </p>
-            <p className="text-sm text-gray-800 font-medium leading-tight">
-              <span className="font-bold text-brand-green">{buyer.name}</span> de {buyer.location} acabou de garantir o kit.
+            <p className="text-xs text-gray-700 font-medium leading-tight">
+              <span className="font-bold text-brand-green">{buyer.name}</span> de {buyer.location} garantiu o kit.
             </p>
           </div>
         </div>
@@ -508,6 +507,116 @@ const SamplesCarousel = () => {
         <p className="text-gray-600 md:text-lg leading-relaxed transition-all duration-300">
           {SAMPLES[curr].description}
         </p>
+      </div>
+    </div>
+  );
+};
+
+// --- Testimonial Carousel Component ---
+const TestimonialCarousel = () => {
+  const [curr, setCurr] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollToSlide = (index: number) => {
+    if (scrollRef.current) {
+      const width = scrollRef.current.offsetWidth;
+      scrollRef.current.scrollTo({
+        left: width * index,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const prev = () => {
+    const newIndex = curr === 0 ? TESTIMONIALS.length - 1 : curr - 1;
+    scrollToSlide(newIndex);
+  };
+
+  const next = () => {
+    const newIndex = curr === TESTIMONIALS.length - 1 ? 0 : curr + 1;
+    scrollToSlide(newIndex);
+  };
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const width = scrollRef.current.offsetWidth;
+      const index = Math.round(scrollRef.current.scrollLeft / width);
+      if (index !== curr) {
+        setCurr(index);
+      }
+    }
+  };
+
+  // Auto-slide
+  useEffect(() => {
+    const slideInterval = setInterval(next, 5000);
+    return () => clearInterval(slideInterval);
+  }, [curr]);
+
+  return (
+    <div className="relative w-full max-w-4xl mx-auto mt-8 px-4 group">
+      <div className="flex items-center gap-2 md:gap-6">
+        {/* Prev Button (Desktop) */}
+        <button
+          onClick={prev}
+          className="hidden md:flex p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg text-white hover:bg-white/20 transition-colors z-10"
+          aria-label="Anterior"
+        >
+          <ChevronLeft size={24} />
+        </button>
+
+        {/* Image Container */}
+        <div className="flex-1 rounded-2xl relative shadow-2xl overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 aspect-[9/16] md:aspect-[3/4] max-w-[300px] md:max-w-[350px] mx-auto">
+          {/* Scroll Container */}
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="w-full h-full flex overflow-x-auto snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']"
+          >
+            {TESTIMONIALS.map((t) => (
+              <div
+                key={t.id}
+                className="min-w-full h-full snap-center relative flex items-center justify-center p-2"
+              >
+                <img
+                  src={t.image}
+                  alt={t.alt}
+                  loading="lazy"
+                  className="w-full h-full object-contain rounded-xl drop-shadow-xl"
+                  draggable="false"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Next Button (Desktop) */}
+        <button
+          onClick={next}
+          className="hidden md:flex p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg text-white hover:bg-white/20 transition-colors z-10"
+          aria-label="Próximo"
+        >
+          <ChevronRight size={24} />
+        </button>
+      </div>
+
+      {/* Mobile Navigation Controls */}
+      <div className="flex md:hidden justify-between items-center mt-4 px-8 text-white/80">
+        <button
+          onClick={prev}
+          className="p-2 rounded-full bg-white/10 border border-white/20 shadow-sm"
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <span className="text-sm font-medium">
+          {curr + 1} / {TESTIMONIALS.length}
+        </span>
+        <button
+          onClick={next}
+          className="p-2 rounded-full bg-white/10 border border-white/20 shadow-sm"
+        >
+          <ChevronRight size={20} />
+        </button>
       </div>
     </div>
   );
@@ -1085,34 +1194,8 @@ export default function App() {
         <h2 className="text-2xl md:text-4xl font-black text-center mb-10 md:mb-16 relative z-10">
           Quem usa, <span className="text-brand-yellow">recomenda</span>
         </h2>
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 relative z-10">
-          {TESTIMONIALS.map((testimonial, idx) => (
-            <div
-              key={idx}
-              className="bg-white/10 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-white/10 relative hover:-translate-y-2 transition-transform duration-300 flex flex-col h-full"
-            >
-              <div className="absolute -top-3 -right-3 md:-top-4 md:-right-4 bg-brand-yellow text-brand-blue w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full font-serif text-3xl md:text-4xl shadow-lg">
-                "
-              </div>
-              <p className="text-blue-50 italic mb-6 text-base md:text-lg font-light leading-relaxed flex-grow">
-                "{testimonial.text}"
-              </p>
-              <div className="flex items-center gap-4 border-t border-white/10 pt-6">
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-white text-brand-blue rounded-full flex items-center justify-center font-bold text-lg md:text-xl shadow-md shrink-0">
-                  {testimonial.name.charAt(0)}
-                </div>
-                <div>
-                  <p className="font-bold text-white text-base md:text-lg">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-xs md:text-sm text-brand-yellow uppercase tracking-wider font-semibold">
-                    {testimonial.role}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        
+        <TestimonialCarousel />
       </Section>
 
       {/* SEÇÃO 9 – OFERTA FINAL (REDESIGN) */}

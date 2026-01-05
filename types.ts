@@ -18,7 +18,7 @@ export interface FaqItem {
 }
 
 export interface TestimonialItem {
-  name: string;
-  role: string;
-  text: string;
+  id: number;
+  image: string;
+  alt: string;
 }

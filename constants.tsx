@@ -18,6 +18,10 @@ import sampleAnnual from "./src/assets/sample-annual.webp";
 import sampleLesson from "./src/assets/sample-lesson.webp";
 import sampleCodes from "./src/assets/sample-codes.webp";
 import sampleAee from "./src/assets/sample-aee.webp";
+import testimonial01 from "./src/assets/testimonial-01.webp";
+import testimonial02 from "./src/assets/testimonial-02.webp";
+import testimonial03 from "./src/assets/testimonial-03.webp";
+import testimonial04 from "./src/assets/testimonial-04.webp";
 
 // Link padrão de checkout (CTAs gerais)
 export const CHECKOUT_LINK = "#oferta";
@@ -94,19 +98,24 @@ export const DIFFERENTIATORS = [
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    name: "Mariana S.",
-    role: "Professora do 3º Ano",
-    text: "Gente, esse kit salvou meu janeiro! Eu sempre demorava semanas para montar o anual. Com esse material, só ajustei para a minha turma e entreguei para a coordenadora. Ela elogiou muito a organização da BNCC.",
+    id: 1,
+    image: testimonial01,
+    alt: "Depoimento WhatsApp 1",
   },
   {
-    name: "Cláudia R.",
-    role: "Professora de AEE",
-    text: "Dificílimo achar material de qualidade para AEE que não seja infantil demais ou desconectado. As 500 atividades são ótimas e o plano anual me deu um norte maravilhoso para 2026.",
+    id: 2,
+    image: testimonial02,
+    alt: "Depoimento WhatsApp 2",
   },
   {
-    name: "Fernanda T.",
-    role: "Professora do 1º Ano",
-    text: "O que eu mais amei foram os códigos da BNCC nas atividades. Facilita demais na hora de preencher o diário de classe e os relatórios. Valeu cada centavo.",
+    id: 3,
+    image: testimonial03,
+    alt: "Depoimento WhatsApp 3",
+  },
+  {
+    id: 4,
+    image: testimonial04,
+    alt: "Depoimento WhatsApp 4",
   },
 ];
 
