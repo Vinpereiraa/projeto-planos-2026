@@ -28,21 +28,39 @@ export const CHECKOUT_LINK = "#oferta";
 
 export const FEATURES: FeatureItem[] = [
   {
-    title: "Planos Anuais/Bimestrais",
+    title: "Educação Infantil",
     description:
-      "Do 1º ao 5º ano. Planejamento organizado por bimestre, habilidades da BNCC, objetivos, metodologias, desenvolvimento e avaliação.",
-    icon: Layers,
-  },
-  {
-    title: "Plano Anual AEE",
-    description:
-      "Planejamento específico para Atendimento Educacional Especializado, com objetivos, habilidades e recursos acessíveis.",
+      "Berçário, Infantil I e II (Campos de Experiência). Planejamento completo alinhado aos eixos da BNCC.",
     icon: Heart,
   },
   {
-    title: "Atividades com Códigos BNCC",
+    title: "1º e 2º Ano",
     description:
-      "Atividades prontas ligadas diretamente às habilidades e códigos para facilitar registro, relatório e documentação pedagógica.",
+      "Foco na alfabetização e letramento, matemática básica e fundamentos essenciais para os anos iniciais.",
+    icon: PenTool,
+  },
+  {
+    title: "3º e 4º Ano",
+    description:
+      "Consolidação da leitura, escrita, produção textual e aprofundamento em matemática e ciências.",
+    icon: BookOpen,
+  },
+  {
+    title: "5º Ano",
+    description:
+      "Preparação para o ciclo seguinte, com conteúdos mais complexos e sínteses de aprendizado.",
+    icon: Layers,
+  },
+  {
+    title: "Planos Anuais/Bimestrais",
+    description:
+      "Planejamento organizado por bimestre com habilidades da BNCC, objetivos, metodologias e avaliação.",
+    icon: Calendar,
+  },
+  {
+    title: "Atividades e AEE",
+    description:
+      "Atividades com códigos BNCC prontos e planejamento específico para Atendimento Educacional Especializado.",
     icon: FileText,
   },
 ];
@@ -57,7 +75,7 @@ export const BONUS: BonusItem[] = [
   {
     title: "Planos Semanais",
     description:
-      "Plano pronto por semana, do 1º ao 5º ano, conectando o planejamento anual à rotina da sala de aula.",
+      "Plano pronto por semana, da Educação Infantil ao 5º ano, conectando o planejamento anual à rotina da sala de aula.",
     image: bonusWeekly,
   },
   {
@@ -81,7 +99,7 @@ export const BONUS: BonusItem[] = [
 ];
 
 export const AUDIENCE_CHECKLIST = [
-  "Para professoras e professores do 1º ao 5º ano que querem o ano planejado com antecedência.",
+  "Para professoras e professores da Educação Infantil ao 5º ano que querem o ano planejado com antecedência.",
   "Para quem precisa provar alinhamento à BNCC sem perder horas formatando documentos.",
   "Para profissionais de AEE que buscam um planejamento anual estruturado e atividades prontas.",
   "Para coordenadores pedagógicos que desejam uma base sólida para orientar o time de professores.",
@@ -90,6 +108,7 @@ export const AUDIENCE_CHECKLIST = [
 
 export const DIFFERENTIATORS = [
   "Cobertura completa: anual, bimestral, mensal, semanal e diário.",
+  "Organização por faixa etária e disciplina: da Educação Infantil ao 5º ano.",
   "BNCC sempre visível, com códigos destacados em todas as atividades.",
   "Material pensado para a realidade de sala de aula, e não só para cumprir burocracia.",
   "Inclui AEE e banco de atividades específico (raridade no mercado).",
@@ -138,7 +157,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Posso usar em turmas diferentes?",
     answer:
-      "Sim! O kit contempla do 1º ao 5º ano. Se você mudar de turma ano que vem, o material continua sendo útil para você.",
+      "Sim! O kit contempla da Educação Infantil ao 5º ano. Se você mudar de turma ano que vem, o material continua sendo útil para você.",
   },
   {
     question: "Os planos realmente seguem a BNCC?",

@@ -19,6 +19,9 @@ import {
   AlertTriangle,
   Clock,
   X,
+  Heart,
+  PenTool,
+  Layers,
 } from "lucide-react";
 import heroTeacher from "./src/assets/hero-teacher-v2.webp";
 import contextTeacher from "./src/assets/context-teacher.webp"; // Mantendo por segurança se usado em outro lugar, se não, linter remove.
@@ -164,7 +167,6 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
   );
 };
 
-// --- Pricing Card Component ---
 interface PricingCardProps {
   plan: (typeof PLANS)[0];
 }
@@ -664,12 +666,13 @@ export default function App() {
             <strong className="font-semibold text-white">
               inteiro planejado
             </strong>
-            , com planos anuais, mensais, semanais e diários alinhados à BNCC.
+            , com atividades específicas por faixa etária e disciplina, e planos anuais, mensais, semanais e diários alinhados à BNCC.
           </p>
 
           {/* Feature Pills */}
           <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 md:mb-10 px-2">
             {[
+              "Educação Infantil ao 5º ano",
               "Planos Anuais e Bimestrais",
               "Atividades com Códigos BNCC",
               "+500 Atividades AEE",
@@ -712,6 +715,10 @@ export default function App() {
 
           {/* CTA Button Area */}
           <div className="flex flex-col items-center gap-3 md:gap-4 relative z-20 mt-4 md:mt-8 w-full px-4">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold">
+              <span className="w-2 h-2 rounded-full bg-brand-green"></span>
+              <span className="text-white">Cobertura EI ao 5º ano • BNCC por disciplina</span>
+            </div>
             <Button
               variant="primary"
               className="w-full md:w-auto text-lg md:text-xl px-8 py-4 md:px-12 md:py-5 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.5)]"
@@ -1255,30 +1262,19 @@ export default function App() {
 
       
 
-      {/* SEÇÃO 13 – FAQ */}
-      <Section className="bg-slate-50 border-t border-gray-200">
-        <h2 className="text-2xl md:text-3xl font-black text-center text-brand-blue mb-8 md:mb-12">
-          Dúvidas Frequentes
+      {/* SEÇÃO 10 – FAQ */}
+      <Section className="bg-white" id="faq">
+        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-10 md:mb-16">
+          Perguntas Frequentes
         </h2>
-        <div className="max-w-2xl mx-auto space-y-3 md:space-y-4">
-          {FAQ_ITEMS.map((faq, idx) => (
+        <div className="max-w-3xl mx-auto">
+          {FAQ_ITEMS.map((item, idx) => (
             <AccordionItem
               key={idx}
-              question={faq.question}
-              answer={faq.answer}
+              question={item.question}
+              answer={item.answer}
             />
           ))}
-        </div>
-        <div className="text-center mt-12 md:mt-16 pb-8 md:pb-12">
-          <p className="text-gray-500 mb-6 font-medium text-base md:text-lg">
-            Você não tem nada a perder.
-          </p>
-          <Button
-            variant="primary"
-            className="px-8 py-3 md:px-10 md:py-4 text-lg shadow-xl hover:shadow-2xl w-full md:w-auto"
-          >
-            QUERO GARANTIR MEU KIT AGORA
-          </Button>
         </div>
       </Section>
 
