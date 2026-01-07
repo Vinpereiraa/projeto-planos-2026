@@ -245,8 +245,8 @@ export const PLANS = [
   {
     id: "essential",
     title: "Kit Essencial 2026",
-    price: "19,90",
-    installmentPrice: "1,79",
+    price: "27,00",
+    installmentPrice: "2,70",
     description:
       "Para quem quer apenas o planejamento anual e bimestral obrigatório.",
     highlight: false,
@@ -270,8 +270,8 @@ export const PLANS = [
   {
     id: "complete",
     title: "Kit Completo 2026",
-    price: "29,90",
-    installmentPrice: "2,79",
+    price: "34,00",
+    installmentPrice: "3,40",
     description: "A escolha favorita de 97% das professoras. O pacote total.",
     highlight: true,
     features: [
