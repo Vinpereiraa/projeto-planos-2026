@@ -655,30 +655,29 @@ const UpsellModal = ({
       ></div>
 
       {/* Modal Content */}
-      <div className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade-in-up transform transition-all">
+      <div className="relative bg-white rounded-2xl md:rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade-in-up transform transition-all mx-2 md:mx-0 flex flex-col max-h-[90vh] md:max-h-none">
         {/* Header */}
-        <div className="bg-brand-yellow/20 p-6 text-center border-b border-brand-yellow/10">
-          <div className="inline-block bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-3 animate-pulse">
+        <div className="bg-brand-yellow/10 p-5 md:p-6 text-center border-b border-brand-yellow/10 shrink-0">
+          <div className="inline-block bg-red-100 text-red-600 px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wide mb-2 md:mb-3 animate-pulse">
             Espere! Oferta Especial
           </div>
-          <h3 className="text-2xl md:text-3xl font-black text-brand-blue leading-tight">
+          <h3 className="text-xl md:text-3xl font-black text-brand-blue leading-tight">
             Leve o Kit Completo por apenas{" "}
-            <span className="text-brand-green bg-green-50 px-2 rounded-lg decoration-wavy underline decoration-brand-yellow whitespace-nowrap">
+            <span className="text-brand-green bg-green-50 px-1 md:px-2 rounded-lg decoration-wavy underline decoration-brand-yellow whitespace-nowrap">
               + R$ 10,00
             </span>
           </h3>
         </div>
 
-        {/* Body */}
-        <div className="p-6 md:p-8 space-y-6">
-          <p className="text-gray-600 text-center text-lg leading-relaxed">
-            Você selecionou o Kit Essencial por <strong>R$ 27,00</strong>. Mas
-            por apenas <strong>R$ 37,00</strong> (uma diferença de R$ 10), você
-            leva TUDO isso a mais:
+        {/* Body - Scrollable on small screens if needed */}
+        <div className="p-5 md:p-8 space-y-4 md:space-y-6 overflow-y-auto">
+          <p className="text-gray-600 text-center text-base md:text-lg leading-relaxed">
+            Você escolheu o Kit Essencial por <strong>R$ 27,00</strong>. <br className="hidden md:block" />
+            Por só <strong>R$ 37,00</strong> (diferença de R$ 10), você leva:
           </p>
 
-          <div className="bg-slate-50 rounded-xl p-5 border border-slate-100">
-            <ul className="space-y-3">
+          <div className="bg-slate-50 rounded-xl p-4 md:p-5 border border-slate-100">
+            <ul className="space-y-2 md:space-y-3">
               {[
                 "Planos Semanais Prontos",
                 "Planos Diários Editáveis",
@@ -686,9 +685,9 @@ const UpsellModal = ({
                 "Calendário Pedagógico 2026",
                 "Bônus Exclusivos Extras",
               ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-brand-green shrink-0 mt-0.5" />
-                  <span className="font-semibold text-gray-700 text-sm md:text-base">
+                <li key={i} className="flex items-start gap-2 md:gap-3">
+                  <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-brand-green shrink-0 mt-0.5" />
+                  <span className="font-semibold text-gray-700 text-xs md:text-base">
                     {item}
                   </span>
                 </li>
@@ -697,19 +696,21 @@ const UpsellModal = ({
           </div>
 
           <div className="space-y-3 pt-2">
+            {/* Botão de Aceite - Modesto mas Claro */}
             <Button
-              variant="pulse"
-              className="w-full text-base md:text-lg py-4 shadow-xl"
+              variant="primary"
+              className="w-full text-sm md:text-lg py-3 md:py-4 shadow-lg hover:shadow-xl !uppercase"
               href={completePlan.checkoutLink}
             >
-              SIM! QUERO O COMPLETO POR R$ 37
+              Sim! Quero o Completo por R$ 37
             </Button>
             
+            {/* Botão de Recusa - Diferenciado (Outline/Ghost) */}
             <a
               href={essentialPlan.checkoutLink}
-              className="block w-full text-center py-3 text-gray-400 font-medium text-sm hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+              className="block w-full text-center py-3 rounded-xl border-2 border-gray-100 text-gray-400 font-bold text-xs md:text-sm hover:text-gray-600 hover:border-gray-300 hover:bg-gray-50 transition-all cursor-pointer"
             >
-              Não, obrigado. Quero apenas o Básico por R$ 27.
+              Não, obrigado. Quero apenas o Básico.
             </a>
           </div>
         </div>
@@ -717,7 +718,7 @@ const UpsellModal = ({
         {/* Close Button */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+          className="absolute top-3 right-3 md:top-4 md:right-4 p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors z-10"
         >
           <X size={20} />
         </button>
