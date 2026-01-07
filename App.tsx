@@ -48,7 +48,7 @@ interface ButtonProps {
   children?: React.ReactNode;
   variant?: "primary" | "secondary" | "outline" | "pulse";
   className?: string;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent) => void;
   fullWidth?: boolean;
   href?: string;
 }
@@ -169,9 +169,10 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer }) => {
 
 interface PricingCardProps {
   plan: (typeof PLANS)[0];
+  onSelect?: () => void;
 }
 
-const PricingCard: React.FC<PricingCardProps> = ({ plan }) => {
+const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
   return (
     <div
       className={`relative rounded-3xl p-6 md:p-8 flex flex-col items-center h-full transition-all duration-300 ${
@@ -301,6 +302,12 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan }) => {
             : "!bg-none bg-gray-100 !text-gray-500 hover:!bg-gray-200 hover:!text-gray-700 shadow-none border-transparent"
           }`}
         href={plan.checkoutLink}
+        onClick={(e) => {
+          if (onSelect) {
+            e?.preventDefault();
+            onSelect();
+          }
+        }}
       >
         {plan.ctaText}
       </Button>
@@ -624,11 +631,114 @@ const TestimonialCarousel = () => {
   );
 };
 
+// --- Upsell Modal Component ---
+const UpsellModal = ({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
+  if (!isOpen) return null;
+
+  const completePlan = PLANS.find((p) => p.id === "complete");
+  const essentialPlan = PLANS.find((p) => p.id === "essential");
+
+  if (!completePlan || !essentialPlan) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        onClick={onClose}
+      ></div>
+
+      {/* Modal Content */}
+      <div className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-fade-in-up transform transition-all">
+        {/* Header */}
+        <div className="bg-brand-yellow/20 p-6 text-center border-b border-brand-yellow/10">
+          <div className="inline-block bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-3 animate-pulse">
+            Espere! Oferta Especial
+          </div>
+          <h3 className="text-2xl md:text-3xl font-black text-brand-blue leading-tight">
+            Leve o Kit Completo por apenas{" "}
+            <span className="text-brand-green bg-green-50 px-2 rounded-lg decoration-wavy underline decoration-brand-yellow whitespace-nowrap">
+              + R$ 10,00
+            </span>
+          </h3>
+        </div>
+
+        {/* Body */}
+        <div className="p-6 md:p-8 space-y-6">
+          <p className="text-gray-600 text-center text-lg leading-relaxed">
+            Você selecionou o Kit Essencial por <strong>R$ 27,00</strong>. Mas
+            por apenas <strong>R$ 37,00</strong> (uma diferença de R$ 10), você
+            leva TUDO isso a mais:
+          </p>
+
+          <div className="bg-slate-50 rounded-xl p-5 border border-slate-100">
+            <ul className="space-y-3">
+              {[
+                "Planos Semanais Prontos",
+                "Planos Diários Editáveis",
+                "+500 Atividades AEE Extras",
+                "Calendário Pedagógico 2026",
+                "Bônus Exclusivos Extras",
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-brand-green shrink-0 mt-0.5" />
+                  <span className="font-semibold text-gray-700 text-sm md:text-base">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <Button
+              variant="pulse"
+              className="w-full text-base md:text-lg py-4 shadow-xl"
+              href={completePlan.checkoutLink}
+            >
+              SIM! QUERO O COMPLETO POR R$ 37
+            </Button>
+            
+            <a
+              href={essentialPlan.checkoutLink}
+              className="block w-full text-center py-3 text-gray-400 font-medium text-sm hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+            >
+              Não, obrigado. Quero apenas o Básico por R$ 27.
+            </a>
+          </div>
+        </div>
+        
+        {/* Close Button */}
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+        >
+          <X size={20} />
+        </button>
+      </div>
+    </div>
+  );
+};
+
 // --- Main App Component ---
 
 export default function App() {
+  const [isUpsellOpen, setIsUpsellOpen] = useState(false);
+
   return (
     <div className="font-sans text-gray-800 bg-slate-50 overflow-x-hidden selection:bg-brand-yellow selection:text-brand-blue">
+      {/* Upsell Modal */}
+      <UpsellModal
+        isOpen={isUpsellOpen}
+        onClose={() => setIsUpsellOpen(false)}
+      />
+
       {/* Sales Notification - Prova Social */}
       <SalesNotification />
 
@@ -1227,7 +1337,15 @@ export default function App() {
 
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center max-w-4xl mx-auto">
             {PLANS.map((plan) => (
-              <PricingCard key={plan.id} plan={plan} />
+              <PricingCard
+                key={plan.id}
+                plan={plan}
+                onSelect={
+                  plan.id === "essential"
+                    ? () => setIsUpsellOpen(true)
+                    : undefined
+                }
+              />
             ))}
           </div>
         </div>

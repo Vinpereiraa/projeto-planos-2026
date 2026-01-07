@@ -270,8 +270,8 @@ export const PLANS = [
   {
     id: "complete",
     title: "Kit Completo 2026",
-    price: "34,00",
-    installmentPrice: "3,40",
+    price: "37,00",
+    installmentPrice: "3,70",
     description: "A escolha favorita de 97% das professoras. O pacote total.",
     highlight: true,
     features: [
