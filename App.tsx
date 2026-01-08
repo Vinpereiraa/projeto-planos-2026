@@ -106,7 +106,7 @@ const Section: React.FC<SectionProps> = ({
 }) => (
   <section
     id={id}
-    className={`py-12 md:py-24 px-4 md:px-8 relative ${
+    className={`py-8 md:py-12 px-4 md:px-8 relative ${
       pattern ? "bg-grid-pattern" : ""
     } ${className}`}
   >
@@ -175,15 +175,15 @@ interface PricingCardProps {
 const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
   return (
     <div
-      className={`relative rounded-3xl p-6 md:p-8 flex flex-col items-center h-full transition-all duration-300 ${
+      className={`relative rounded-3xl p-6 md:p-8 flex flex-col items-center h-full transition-all duration-300 w-full ${
         plan.highlight
           ? "bg-white border-4 border-brand-yellow shadow-[0_0_50px_rgba(250,204,21,0.4)] transform scale-105 md:-translate-y-6 md:hover:-translate-y-8 z-20 ring-4 ring-yellow-100/20"
           : "bg-white/95 border border-gray-200 shadow-sm opacity-90 hover:opacity-100 scale-95"
       }`}
     >
       {plan.highlight && (
-        <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-full max-w-[200px] bg-gradient-to-r from-brand-yellow via-yellow-400 to-brand-yellow text-brand-blue font-black uppercase text-sm px-6 py-2.5 rounded-full shadow-lg tracking-widest border-2 border-white animate-pulse text-center">
-          Mais Vendido
+        <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-auto bg-brand-green text-white font-bold uppercase text-xs px-4 py-1.5 rounded-full shadow-md tracking-wider border-2 border-white text-center whitespace-nowrap z-30">
+          {plan.justification || "Recomendado"}
         </div>
       )}
 
@@ -195,9 +195,15 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
         >
           {plan.title}
         </h3>
-        <p className="text-gray-500 text-xs md:text-sm h-10 flex items-center justify-center px-4">
-          {plan.description}
-        </p>
+
+        <div className="flex flex-col items-center justify-center px-4 mt-2">
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
+            Ideal para:
+          </p>
+          <p className="text-gray-600 text-sm font-medium leading-snug">
+            {plan.idealFor}
+          </p>
+        </div>
       </div>
 
       {plan.highlight && (
@@ -213,7 +219,7 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
       )}
 
       {/* Preço */}
-      <div className="mb-8 text-center w-full relative">
+      <div className="mb-6 text-center w-full relative">
         {plan.highlight && (
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-green/5 blur-3xl -z-10 rounded-full"></div>
         )}
@@ -248,10 +254,16 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
         <p className="text-gray-500 text-xs mt-3 px-4 py-1.5 bg-gray-50 rounded-full inline-block border border-gray-100">
           ou R$ {plan.price} à vista
         </p>
+        {plan.highlight && plan.benefitText && (
+           <p className="text-brand-green font-bold text-sm mt-2">{plan.benefitText}</p>
+        )}
       </div>
 
       {/* Lista de Features */}
       <div className="w-full mb-8 grow space-y-4">
+        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center">
+          Inclui:
+        </p>
         {/* Features Inclusas */}
         <ul className="space-y-3">
           {plan.features.map((feature, i) => (
@@ -273,52 +285,30 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
             </li>
           ))}
         </ul>
-
-        {/* Features Faltantes (Aversão à Perda) */}
-        {plan.missingFeatures && plan.missingFeatures.length > 0 && (
-          <div className="pt-4 border-t border-gray-100 border-dashed">
-            <p className="text-xs font-bold text-gray-400/80 uppercase tracking-widest mb-3 text-center">
-              Você perde:
-            </p>
-            <ul className="space-y-2 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-              {plan.missingFeatures.map((feature, i) => (
-                <li key={i} className="flex items-center gap-3 w-full">
-                  <X className="shrink-0 w-4 h-4 text-red-300" />
-                  <span className="text-xs text-left leading-tight text-gray-400 line-through decoration-red-200">
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
 
-      <Button
-        variant={plan.highlight ? "pulse" : "primary"}
-        className={`w-full text-base md:text-lg py-4 rounded-xl ${
-          plan.highlight
-            ? "shadow-green-300 transform hover:scale-[1.02]"
-            : "!bg-none bg-gray-100 !text-gray-500 hover:!bg-gray-200 hover:!text-gray-700 shadow-none border-transparent"
-          }`}
-        href={plan.checkoutLink}
-        onClick={(e) => {
-          if (onSelect) {
-            e?.preventDefault();
-            onSelect();
-          }
-        }}
-      >
-        {plan.ctaText}
-      </Button>
-
-      {plan.highlight && (
-        <div className="flex justify-center gap-3 mt-4 opacity-70">
-          <div className="flex items-center gap-1.5 text-[10px] text-gray-500 uppercase font-bold bg-green-50 px-2 py-1 rounded">
-            <ShieldCheck size={12} className="text-brand-green" /> Compra Segura
-          </div>
-        </div>
-      )}
+      <div className="w-full mt-auto">
+        <Button
+          variant={plan.highlight ? "pulse" : "primary"}
+          className={`w-full text-lg font-bold py-5 rounded-xl ${
+            plan.highlight
+              ? "shadow-green-300 transform hover:scale-[1.02]"
+              : "!bg-none bg-gray-100 !text-gray-500 hover:!bg-gray-200 hover:!text-gray-700 shadow-none border-transparent"
+            }`}
+          href={plan.checkoutLink}
+          onClick={(e) => {
+            if (onSelect) {
+              e?.preventDefault();
+              onSelect();
+            }
+          }}
+        >
+          {plan.ctaText}
+        </Button>
+        <p className="text-center text-[10px] text-gray-400 mt-3 font-medium flex items-center justify-center gap-1">
+          ✅ Garantia de 7 dias
+        </p>
+      </div>
     </div>
   );
 };
@@ -744,7 +734,7 @@ export default function App() {
       <SalesNotification />
 
       {/* SEÇÃO 1 – HERO DE ABERTURA */}
-      <div className="bg-[#0F2646] text-white pt-8 pb-12 md:pt-12 md:pb-20 px-4 relative overflow-hidden">
+      <div className="bg-[#0F2646] text-white pt-8 pb-8 md:pt-10 md:pb-12 px-4 relative overflow-hidden">
         {/* Background Effects */}
         <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,_rgba(37,99,235,0.4),transparent_70%)]"></div>
         <div className="absolute top-20 right-10 w-64 h-64 bg-brand-yellow/10 rounded-full blur-3xl animate-float"></div>
@@ -772,21 +762,16 @@ export default function App() {
             <span className="ml-2 md:ml-3">em 2026!</span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-2xl text-blue-100 mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed font-light px-4">
-            Tenha o ano letivo{" "}
-            <strong className="font-semibold text-white">
-              inteiro planejado
-            </strong>
-            , com atividades específicas por faixa etária e disciplina, e planos anuais, mensais, semanais e diários alinhados à BNCC.
+          <p className="text-base sm:text-lg md:text-2xl text-blue-100 mb-6 md:mb-10 max-w-2xl mx-auto leading-relaxed font-light px-4">
+            Organize seu ano letivo com materiais pedagógicos prontos, editáveis e alinhados à BNCC.
           </p>
 
           {/* Feature Pills */}
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 md:mb-10 px-2">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-6 md:mb-10 px-2">
             {[
-              "Educação Infantil ao 5º ano",
-              "Planos Anuais e Bimestrais",
-              "Atividades com Códigos BNCC",
-              "+500 Atividades AEE",
+              "Educação Infantil ao 5º Ano",
+              "Planejamentos Anuais a Diários",
+              "100% Alinhado à BNCC",
             ].map((text, i) => (
               <div
                 key={i}
@@ -825,21 +810,21 @@ export default function App() {
           </div>
 
           {/* CTA Button Area */}
-          <div className="flex flex-col items-center gap-3 md:gap-4 relative z-20 mt-4 md:mt-8 w-full px-4">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold">
-              <span className="w-2 h-2 rounded-full bg-brand-green"></span>
-              <span className="text-white">Cobertura EI ao 5º ano • BNCC por disciplina</span>
-            </div>
+          <div className="flex flex-col items-center gap-3 md:gap-4 relative z-20 mb-10 md:mb-12 w-full px-4">
             <Button
               variant="primary"
               className="w-full md:w-auto text-lg md:text-xl px-8 py-4 md:px-12 md:py-5 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.5)]"
             >
               QUERO MEU KIT 2026 AGORA
             </Button>
-            <p className="text-xs md:text-sm text-blue-200/80 flex items-center gap-1.5 font-medium">
-              <Lock size={12} className="text-brand-yellow" /> Acesso imediato
-              enviado por e-mail
-            </p>
+            <div className="flex items-center justify-center gap-4">
+              <p className="text-xs md:text-sm text-blue-200/80 flex items-center gap-1.5 font-medium">
+                <Lock size={12} className="text-brand-yellow" /> Acesso imediato
+              </p>
+              <p className="text-xs md:text-sm text-blue-200/80 flex items-center gap-1.5 font-medium">
+                <ShieldCheck size={12} className="text-brand-yellow" /> Garantia de 7 dias
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -853,7 +838,7 @@ export default function App() {
           style={{ animationDelay: "3s" }}
         ></div>
 
-        <div className="text-center mb-12 md:mb-16 max-w-4xl mx-auto">
+        <div className="text-center mb-8 md:mb-10 max-w-4xl mx-auto">
           <span className="font-bold text-red-500 tracking-widest uppercase text-xs md:text-sm bg-red-50 px-3 py-1 rounded-full border border-red-100">
             Pare o ciclo da exaustão
           </span>
@@ -881,23 +866,28 @@ export default function App() {
               Realidade Atual
             </h3>
             <ul className="space-y-4 md:space-y-6">
-              <li className="flex gap-4 items-start opacity-80">
-                <Clock className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
-                <p className="text-gray-600 text-sm md:text-base leading-snug">
-                  Horas gastas procurando habilidades e códigos na BNCC PDF.
+              <li className="flex gap-4 items-center opacity-80">
+                <Clock className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0" />
+                <p className="text-gray-600 text-sm md:text-base font-medium">
+                  Horas perdidas buscando códigos na BNCC.
                 </p>
               </li>
-              <li className="flex gap-4 items-start opacity-80">
-                <FileText className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
-                <p className="text-gray-600 text-sm md:text-base leading-snug">
-                  Copiar e colar interminável para montar tabelas semanais.
+              <li className="flex gap-4 items-center opacity-80">
+                <FileText className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0" />
+                <p className="text-gray-600 text-sm md:text-base font-medium">
+                  Copiar e colar interminável em tabelas.
                 </p>
               </li>
-              <li className="flex gap-4 items-start opacity-80">
-                <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0 mt-0.5" />
-                <p className="text-gray-600 text-sm md:text-base leading-snug">
-                  Pressão e insegurança constante se o plano está realmente
-                  "certo".
+              <li className="flex gap-4 items-center opacity-80">
+                <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0" />
+                <p className="text-gray-600 text-sm md:text-base font-medium">
+                  Insegurança se o plano está correto.
+                </p>
+              </li>
+              <li className="flex gap-4 items-center opacity-80">
+                <X className="w-5 h-5 md:w-6 md:h-6 text-red-400 shrink-0" />
+                <p className="text-gray-600 text-sm md:text-base font-medium">
+                  Sem tempo livre para a família.
                 </p>
               </li>
             </ul>
@@ -918,44 +908,37 @@ export default function App() {
               Com o Kit 2026
             </h3>
             <ul className="space-y-4 md:space-y-6">
-              <li className="flex gap-4 items-start">
+              <li className="flex gap-4 items-center">
                 <div className="bg-green-100 p-1.5 rounded-full shrink-0">
                   <Check className="w-4 h-4 text-green-600 stroke-[3]" />
                 </div>
-                <div>
-                  <strong className="block text-brand-blue text-base md:text-lg mb-0.5">
-                    Liberdade Real
-                  </strong>
-                  <p className="text-gray-500 text-xs md:text-sm leading-snug">
-                    Seu planejamento pronto em minutos, não dias.
-                  </p>
-                </div>
+                <p className="text-brand-blue text-sm md:text-base font-bold">
+                  Planejamento pronto em minutos.
+                </p>
               </li>
-              <li className="flex gap-4 items-start">
+              <li className="flex gap-4 items-center">
                 <div className="bg-green-100 p-1.5 rounded-full shrink-0">
                   <Check className="w-4 h-4 text-green-600 stroke-[3]" />
                 </div>
-                <div>
-                  <strong className="block text-brand-blue text-base md:text-lg mb-0.5">
-                    Blindagem Pedagógica
-                  </strong>
-                  <p className="text-gray-500 text-xs md:text-sm leading-snug">
-                    Segurança total ao entregar documentos à coordenação.
-                  </p>
-                </div>
+                <p className="text-brand-blue text-sm md:text-base font-bold">
+                  100% alinhado à BNCC.
+                </p>
               </li>
-              <li className="flex gap-4 items-start">
+              <li className="flex gap-4 items-center">
                 <div className="bg-green-100 p-1.5 rounded-full shrink-0">
                   <Check className="w-4 h-4 text-green-600 stroke-[3]" />
                 </div>
-                <div>
-                  <strong className="block text-brand-blue text-base md:text-lg mb-0.5">
-                    Tempo de Qualidade
-                  </strong>
-                  <p className="text-gray-500 text-xs md:text-sm leading-snug">
-                    Finais de semana livres para você e sua família.
-                  </p>
+                <p className="text-brand-blue text-sm md:text-base font-bold">
+                  Segurança total com a coordenação.
+                </p>
+              </li>
+              <li className="flex gap-4 items-center">
+                <div className="bg-green-100 p-1.5 rounded-full shrink-0">
+                  <Check className="w-4 h-4 text-green-600 stroke-[3]" />
                 </div>
+                <p className="text-brand-blue text-sm md:text-base font-bold">
+                  Finais de semana livres.
+                </p>
               </li>
             </ul>
             <div className="mt-8 pt-6 border-t border-gray-100 text-center">
@@ -970,13 +953,13 @@ export default function App() {
       {/* SEÇÃO 3 – O QUE VOCÊ VAI RECEBER */}
       <Section
         id="conteudo"
-        className="bg-[#0B5D3B] text-white relative mt-8 md:mt-12"
+        className="bg-[#0B5D3B] text-white relative mt-4 md:mt-8"
         pattern
       >
         {/* Subtle Glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent animate-pulse pointer-events-none"></div>
 
-        <div className="text-center mb-12 relative z-10 pt-12 md:pt-20">
+        <div className="text-center mb-12 relative z-10 pt-4 md:pt-8">
           <span className="font-hand text-brand-yellow text-xl md:text-3xl rotate-2 inline-block mb-2">
             O que tem na caixa?
           </span>
@@ -987,6 +970,45 @@ export default function App() {
             Tudo o que você precisa para lecionar com tranquilidade e segurança
             pedagógica.
           </p>
+          <div className="mt-8 px-4 relative z-10">
+            <img
+              src="https://i.imgur.com/arOIY4I.png"
+              alt="Pacote Completo - Visualização do Kit"
+              className="mx-auto w-full md:max-w-lg rounded-xl shadow-2xl border-4 border-white/20 transform hover:scale-[1.01] transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="max-w-5xl mx-auto mb-12 relative z-10 px-4">
+          <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 md:p-8">
+            <h3 className="text-xl md:text-2xl font-bold mb-6 text-center flex items-center justify-center gap-3">
+              <span className="bg-brand-yellow text-brand-green rounded-full p-1">
+                <Check size={20} />
+              </span>
+              Você recebe:
+            </h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-left max-w-3xl mx-auto">
+              {[
+                "Educação Infantil (Berçário ao Pré-II)",
+                "Ensino Fundamental (1º ao 5º Ano)",
+                "Planejamentos Anuais e Bimestrais",
+                "Planejamentos Mensais e Semanais",
+                "Planos Diários Detalhados",
+                "Atividades Prontas com códigos BNCC",
+                "Adaptações AEE (Educação Especial)",
+                "Arquivos 100% Editáveis (Word)",
+              ].map((item, i) => (
+                <li
+                  key={i}
+                  className="flex items-center gap-3 text-green-50 font-medium text-sm md:text-base bg-white/5 p-3 rounded-lg border border-white/5 hover:bg-white/10 transition-colors"
+                >
+                  <CheckCircle className="text-brand-yellow shrink-0 w-5 h-5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 relative z-10 pb-12">
@@ -1008,7 +1030,7 @@ export default function App() {
           ))}
         </div>
 
-        <div className="text-center relative z-10 pb-16 md:pb-24">
+        <div className="text-center relative z-10 pb-8 md:pb-12">
           <Button
             variant="secondary"
             className="w-full md:w-auto px-12 py-5 shadow-xl"
@@ -1019,7 +1041,7 @@ export default function App() {
       </Section>
 
       {/* SEÇÃO DE AMOSTRAS (CARROSSEL) */}
-      <Section id="amostras" className="bg-white pb-16 pt-12">
+      <Section id="amostras" className="bg-brand-blue/5 pb-8 pt-8">
         <div className="text-center mb-8">
           <div className="inline-flex justify-center items-center gap-2 px-4 py-1 rounded-full bg-blue-50 text-brand-blue font-bold text-xs md:text-sm mb-4 uppercase tracking-wider">
             <Eye size={14} /> Espiada Exclusiva
@@ -1052,7 +1074,7 @@ export default function App() {
           style={{ animationDelay: "1.5s" }}
         ></div>
 
-        <div className="text-center mb-10 md:mb-16 relative z-10">
+        <div className="text-center mb-8 md:mb-10 relative z-10">
           <h2 className="text-2xl md:text-5xl font-black text-brand-blue mb-3 md:mb-4">
             <span className="text-brand-green">+5 Bônus</span> Exclusivos
           </h2>
@@ -1216,7 +1238,7 @@ export default function App() {
 
       {/* SEÇÃO 6 – DIFERENCIAIS */}
       <Section className="bg-white">
-        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-10 md:mb-16">
+        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-8 md:mb-10">
           Por que somos a{" "}
           <span className="bg-brand-yellow/20 px-2 rounded">
             melhor escolha
@@ -1246,7 +1268,7 @@ export default function App() {
       {/* SEÇÃO 7 – COMO FUNCIONA */}
       <Section className="bg-slate-50 border-t border-gray-200 relative">
         <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none"></div>
-        <h2 className="text-2xl md:text-3xl font-black text-center text-brand-blue mb-10 md:mb-16 relative z-10">
+        <h2 className="text-2xl md:text-3xl font-black text-center text-brand-blue mb-8 md:mb-10 relative z-10">
           3 Passos para sua Liberdade
         </h2>
 
@@ -1309,7 +1331,7 @@ export default function App() {
           style={{ animationDelay: "2s" }}
         ></div>
 
-        <h2 className="text-2xl md:text-4xl font-black text-center mb-10 md:mb-16 relative z-10">
+        <h2 className="text-2xl md:text-4xl font-black text-center mb-8 md:mb-10 relative z-10">
           Quem usa, <span className="text-brand-yellow">recomenda</span>
         </h2>
         
@@ -1319,7 +1341,7 @@ export default function App() {
       {/* SEÇÃO 9 – OFERTA FINAL (REDESIGN) */}
       <Section
         id="oferta"
-        className="bg-[#0A1E3A] pt-16 pb-16 md:pt-24 md:pb-24 relative overflow-hidden"
+        className="bg-[#0A1E3A] pt-10 pb-10 md:pt-16 md:pb-16 relative overflow-hidden"
       >
         {/* Efeitos de Luz de Palco */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-80 bg-brand-blue/50 blur-[100px] rounded-full pointer-events-none"></div>
@@ -1327,7 +1349,7 @@ export default function App() {
         <div className="absolute top-20 right-0 w-40 h-40 bg-brand-yellow/5 blur-[60px] rounded-full"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 px-4">
-          <div className="text-center mb-10 md:mb-16">
+          <div className="text-center mb-8 md:mb-10">
             <h2 className="text-3xl md:text-5xl font-black text-white mb-2">
               Escolha seu Pacote
             </h2>
@@ -1336,7 +1358,17 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-center max-w-4xl mx-auto">
+          {/* Escolha Rápida Block */}
+          <div className="w-full max-w-md mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 mb-12 relative z-20 text-center md:text-left">
+            <h3 className="text-brand-yellow font-bold text-xs uppercase tracking-widest mb-2 text-center">Escolha rápida</h3>
+            <div className="space-y-2 text-sm text-blue-100">
+              <p><strong className="text-white">Essencial:</strong> para quem quer o básico e adaptar o restante.</p>
+              <p><strong className="text-white">Completo (recomendado):</strong> para quem quer tudo mais pronto e organizado para 2026.</p>
+            </div>
+            <p className="text-xs text-gray-400 mt-3 text-center italic">Se você está em dúvida, escolha o Completo.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
             {PLANS.map((plan) => (
               <PricingCard
                 key={plan.id}
@@ -1383,7 +1415,7 @@ export default function App() {
 
       {/* SEÇÃO 10 – FAQ */}
       <Section className="bg-white" id="faq">
-        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-10 md:mb-16">
+        <h2 className="text-2xl md:text-4xl font-black text-center text-brand-blue mb-8 md:mb-10">
           Perguntas Frequentes
         </h2>
         <div className="max-w-3xl mx-auto">

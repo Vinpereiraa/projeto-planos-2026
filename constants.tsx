@@ -171,13 +171,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-import sample01 from "./src/assets/sample-01.webp";
-import sample02 from "./src/assets/sample-02.webp";
-import sample03 from "./src/assets/sample-03.webp";
-import sample04 from "./src/assets/sample-04.webp";
-import sample05 from "./src/assets/sample-05.webp";
-import sample06 from "./src/assets/sample-06.webp";
-import sample07 from "./src/assets/sample-07.webp";
+import sampleNew01 from "./src/assets/sample-new-01.png";
+import sampleNew02 from "./src/assets/sample-new-02.png";
+import sampleNew03 from "./src/assets/sample-new-03.png";
+import sampleNew04 from "./src/assets/sample-new-04.png";
+import sampleNew05 from "./src/assets/sample-new-05.png";
+import sampleNew06 from "./src/assets/sample-new-06.png";
 
 // Dados das amostras (Otimizados com w=800 para carrossel maior)
 export const SAMPLES = [
@@ -185,43 +184,37 @@ export const SAMPLES = [
     id: 1,
     title: "Planejamento Anual",
     description: "Estrutura completa para o ano todo.",
-    image: sample01,
+    image: sampleNew01,
   },
   {
     id: 2,
     title: "Planos Bimestrais",
     description: "Organização por bimestre e habilidades.",
-    image: sample02,
+    image: sampleNew02,
   },
   {
     id: 3,
     title: "Atividades Prontas",
     description: "Centenas de atividades alinhadas à BNCC.",
-    image: sample03,
+    image: sampleNew03,
   },
   {
     id: 4,
     title: "Códigos BNCC",
     description: "Todas as atividades com códigos identificados.",
-    image: sample04,
+    image: sampleNew04,
   },
   {
     id: 5,
     title: "Recursos AEE",
     description: "Adaptações e inclusão garantida.",
-    image: sample05,
+    image: sampleNew05,
   },
   {
     id: 6,
     title: "Planos Semanais",
     description: "Rotina facilitada para o professor.",
-    image: sample06,
-  },
-  {
-    id: 7,
-    title: "Diários de Classe",
-    description: "Modelos prontos para preenchimento.",
-    image: sample07,
+    image: sampleNew06,
   },
 ];
 
@@ -249,13 +242,14 @@ export const PLANS = [
     installmentPrice: "2,70",
     description:
       "Para quem quer apenas o planejamento anual e bimestral obrigatório.",
+    idealFor: "Quem quer começar com o essencial e adaptar ao seu jeito.",
+    justification: "",
     highlight: false,
     features: [
-      "Planejamento Anual e Bimestral",
-      "Plano Anual AEE",
-      "Atividades com Códigos BNCC",
-      "Arquivos Editáveis (Word)",
-      "Acesso Vitalício",
+      "Base do planejamento para 2026",
+      "Estrutura pronta para organizar aulas",
+      "Modelos para você preencher e adaptar",
+      "Acesso ao material digital",
     ],
     missingFeatures: [
       "Planos Semanais Prontos",
@@ -273,14 +267,16 @@ export const PLANS = [
     price: "37,00",
     installmentPrice: "3,70",
     description: "A escolha favorita de 97% das professoras. O pacote total.",
+    idealFor: "Quem quer mais pronto, mais completo e menos correria no ano.",
+    justification: "Recomendado",
     highlight: true,
+    benefitText: "Melhor custo-benefício para o ano.",
     features: [
-      "TUDO do Kit Essencial",
-      "Planos Semanais Prontos",
-      "Planos Diários Editáveis",
-      "+500 Atividades AEE Extras",
-      "Calendário Pedagógico 2026",
-      "Bônus Exclusivos Extras",
+      "Tudo do Essencial",
+      "Mais materiais prontos para aplicar",
+      "Mais recursos para organizar o ano",
+      "Pacote mais completo para 2026",
+      "Bônus incluídos",
     ],
     ctaText: "QUERO ACESSO TOTAL + BÔNUS",
     checkoutLink: "https://chekoutpay.com.br/checkout/planos-de-aula",
