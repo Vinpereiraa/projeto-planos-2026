@@ -17,8 +17,17 @@ export default defineConfig(({ mode }) => {
         react(),
         // Compress images (even the new WebPs if needed, or remaining SVGs)
         ViteImageOptimizer({
+          png: {
+            quality: 70,
+          },
+          jpeg: {
+            quality: 70,
+          },
+          jpg: {
+            quality: 70,
+          },
           webp: {
-            quality: 75,
+            lossless: true,
           },
         }),
         // Gzip compression

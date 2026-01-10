@@ -28,6 +28,8 @@ import contextTeacher from "./src/assets/context-teacher.webp"; // Mantendo por 
 import audiencePin from "./src/assets/audience-pin.webp";
 import bonusBundle from "./src/assets/bonus-bundle.webp";
 import authorImg from "./src/assets/author.webp";
+import mockupMaterial from "./src/assets/mockup-material.png";
+import bgPatternCubes from "./src/assets/bg-pattern-cubes.png";
 
 import {
   FEATURES,
@@ -972,7 +974,7 @@ export default function App() {
           </p>
           <div className="mt-8 px-4 relative z-10">
             <img
-              src="https://i.imgur.com/arOIY4I.png"
+              src={mockupMaterial}
               alt="Pacote Completo - Visualização do Kit"
               className="mx-auto w-full md:max-w-lg rounded-xl shadow-2xl border-4 border-white/20 transform hover:scale-[1.01] transition-transform duration-500"
               loading="lazy"
@@ -1128,7 +1130,7 @@ export default function App() {
 
           {/* Summary Card - Valor Inestimável */}
           <div className="bg-gradient-to-br from-brand-blue to-blue-900 rounded-2xl p-0 text-white shadow-2xl flex flex-col transition-all duration-300 relative overflow-hidden hover:-translate-y-2 group border border-blue-700">
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+          <div className="absolute inset-0 bg-repeat opacity-10" style={{ backgroundImage: `url(${bgPatternCubes})` }}></div>
 
             {/* Image for Summary */}
             <div className="aspect-square w-full bg-blue-950/30 overflow-hidden relative p-6 flex items-center justify-center">
@@ -1349,35 +1351,30 @@ export default function App() {
         <div className="absolute top-20 right-0 w-40 h-40 bg-brand-yellow/5 blur-[60px] rounded-full"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 px-4">
-          <div className="text-center mb-8 md:mb-10">
-            <h2 className="text-3xl md:text-5xl font-black text-white mb-2">
-              Escolha seu Pacote
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-4">
+              Oferta Especial Limitada
             </h2>
             <p className="text-blue-200 text-lg">
               Comece agora sua transformação
             </p>
           </div>
 
-          {/* Escolha Rápida Block */}
-          <div className="w-full max-w-md mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 mb-12 relative z-20 text-center md:text-left">
-            <h3 className="text-brand-yellow font-bold text-xs uppercase tracking-widest mb-2 text-center">Escolha rápida</h3>
-            <div className="space-y-2 text-sm text-blue-100">
+          {/* Bloco Escolha Rápida */}
+          <div className="w-full max-w-md mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 mb-16 relative z-20 text-center md:text-left shadow-lg">
+            <h3 className="text-brand-yellow font-bold text-xs uppercase tracking-widest mb-3 text-center">Escolha rápida</h3>
+            <div className="space-y-3 text-sm text-blue-100">
               <p><strong className="text-white">Essencial:</strong> para quem quer o básico e adaptar o restante.</p>
               <p><strong className="text-white">Completo (recomendado):</strong> para quem quer tudo mais pronto e organizado para 2026.</p>
             </div>
-            <p className="text-xs text-gray-400 mt-3 text-center italic">Se você está em dúvida, escolha o Completo.</p>
+            <p className="text-xs text-gray-400 mt-4 text-center italic">Se você está em dúvida, escolha o Completo.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+          <div className="max-w-lg mx-auto pt-8">
             {PLANS.map((plan) => (
               <PricingCard
                 key={plan.id}
                 plan={plan}
-                onSelect={
-                  plan.id === "essential"
-                    ? () => setIsUpsellOpen(true)
-                    : undefined
-                }
               />
             ))}
           </div>
