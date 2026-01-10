@@ -226,36 +226,25 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-green/5 blur-3xl -z-10 rounded-full"></div>
         )}
         <span className="text-gray-400 font-medium text-xs line-through block mb-0.5">
-          De R$ {plan.highlight ? "197,90" : "69,90"}
+          De R$ {plan.highlight ? "97,00" : "69,90"}
         </span>
-        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-          <div className="flex flex-col items-end leading-none">
-            <span
-              className={`text-sm font-bold ${
-                plan.highlight ? "text-brand-green" : "text-gray-500"
-              }`}
-            >
-              12x
-            </span>
-            <span
-              className={`text-sm font-bold ${
-                plan.highlight ? "text-brand-green" : "text-gray-500"
-              }`}
-            >
-              de
-            </span>
-          </div>
+        
+        <div className="flex items-center justify-center gap-1">
+          <span className={`text-2xl font-bold self-start mt-2 md:mt-3 ${plan.highlight ? "text-brand-green" : "text-gray-600"}`}>R$</span>
           <span
-            className={`text-5xl md:text-6xl font-black tracking-tighter tabular-nums ${
+            className={`text-6xl md:text-7xl font-black tracking-tighter tabular-nums ${
               plan.highlight ? "text-brand-green" : "text-gray-800"
             }`}
           >
-            {plan.installmentPrice}
+            {plan.price}
           </span>
         </div>
-        <p className="text-gray-500 text-xs mt-3 px-4 py-1.5 bg-gray-50 rounded-full inline-block border border-gray-100">
-          ou R$ {plan.price} à vista
-        </p>
+
+        <div className={`mt-2 inline-block px-4 py-1.5 rounded-lg ${plan.highlight ? "bg-green-50 text-green-700 border border-green-100" : "bg-gray-50 text-gray-600"}`}>
+          <p className="text-sm font-bold">
+            ou 12x de R$ {plan.installmentPrice}
+          </p>
+        </div>
         {plan.highlight && plan.benefitText && (
            <p className="text-brand-green font-bold text-sm mt-2">{plan.benefitText}</p>
         )}
