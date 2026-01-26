@@ -23,7 +23,7 @@ import {
   PenTool,
   Layers,
 } from "lucide-react";
-import heroTeacher from "./src/assets/hero-teacher-v2.webp";
+import heroTeacher from "./src/assets/hero-teacher-v3.jpeg";
 import contextTeacher from "./src/assets/context-teacher.webp"; // Mantendo por segurança se usado em outro lugar, se não, linter remove.
 import audiencePin from "./src/assets/audience-pin.webp";
 import bonusBundle from "./src/assets/bonus-bundle.webp";
