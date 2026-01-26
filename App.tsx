@@ -478,9 +478,7 @@ const SamplesCarousel = () => {
         >
           <ChevronLeft size={20} />
         </button>
-        <span className="text-sm text-gray-400 font-medium">
-          {curr + 1} / {SAMPLES.length}
-        </span>
+
         <button
           onClick={next}
           className="p-2 rounded-full bg-white border border-gray-200 shadow-sm text-gray-600"
@@ -598,9 +596,7 @@ const TestimonialCarousel = () => {
         >
           <ChevronLeft size={20} />
         </button>
-        <span className="text-sm font-medium">
-          {curr + 1} / {TESTIMONIALS.length}
-        </span>
+
         <button
           onClick={next}
           className="p-2 rounded-full bg-white/10 border border-white/20 shadow-sm"
