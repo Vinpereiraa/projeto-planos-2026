@@ -654,7 +654,7 @@ const UpsellModal = ({
         <div className="p-5 md:p-8 space-y-4 md:space-y-6 overflow-y-auto">
           <p className="text-gray-600 text-center text-base md:text-lg leading-relaxed">
             Você escolheu o Kit Essencial por <strong>R$ 27,00</strong>. <br className="hidden md:block" />
-            Por só <strong>R$ 37,00</strong> (diferença de R$ 10), você leva:
+            Por só <strong>R$ 47,00</strong> (diferença de R$ 20), você leva:
           </p>
 
           <div className="bg-slate-50 rounded-xl p-4 md:p-5 border border-slate-100">
@@ -683,7 +683,7 @@ const UpsellModal = ({
               className="w-full text-sm md:text-lg py-3 md:py-4 shadow-lg hover:shadow-xl !uppercase"
               href={completePlan.checkoutLink}
             >
-              Sim! Quero o Completo por R$ 37
+              Sim! Quero o Completo por R$ 47
             </Button>
             
             {/* Botão de Recusa - Diferenciado (Outline/Ghost) */}
