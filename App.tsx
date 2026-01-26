@@ -225,24 +225,24 @@ const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
         {plan.highlight && (
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-green/5 blur-3xl -z-10 rounded-full"></div>
         )}
-        <span className="text-gray-400 font-medium text-xs line-through block mb-0.5">
+        <span className="text-gray-400 font-bold text-lg md:text-xl line-through block mb-1">
           De R$ {plan.highlight ? "97,00" : "69,90"}
         </span>
         
-        <div className="flex items-center justify-center gap-1">
-          <span className={`text-2xl font-bold self-start mt-2 md:mt-3 ${plan.highlight ? "text-brand-green" : "text-gray-600"}`}>R$</span>
+        <div className="flex items-center justify-center gap-1 mb-2">
           <span
-            className={`text-6xl md:text-7xl font-black tracking-tighter tabular-nums ${
+            className={`text-5xl md:text-6xl font-black tracking-tighter tabular-nums ${
               plan.highlight ? "text-brand-green" : "text-gray-800"
             }`}
           >
-            {plan.price}
+            <span className="text-2xl md:text-3xl font-bold mr-1">8x R$</span>
+            {plan.installmentPrice}
           </span>
         </div>
 
-        <div className={`mt-2 inline-block px-4 py-1.5 rounded-lg ${plan.highlight ? "bg-green-50 text-green-700 border border-green-100" : "bg-gray-50 text-gray-600"}`}>
+        <div className={`inline-block px-4 py-1.5 rounded-lg ${plan.highlight ? "bg-green-50 text-green-700 border border-green-100" : "bg-gray-50 text-gray-600"}`}>
           <p className="text-sm font-bold">
-            ou 12x de R$ {plan.installmentPrice}
+            ou R$ {plan.price} à vista
           </p>
         </div>
         {plan.highlight && plan.benefitText && (
