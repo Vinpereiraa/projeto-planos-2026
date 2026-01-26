@@ -1350,13 +1350,19 @@ export default function App() {
           </div>
 
           {/* Bloco Escolha Rápida */}
-          <div className="w-full max-w-md mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 mb-16 relative z-20 text-center md:text-left shadow-lg">
-            <h3 className="text-brand-yellow font-bold text-xs uppercase tracking-widest mb-3 text-center">Escolha rápida</h3>
+          <div className="w-full max-w-md mx-auto bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 mb-16 relative z-20 text-center shadow-lg">
+            <h3 className="text-brand-yellow font-bold text-xs uppercase tracking-widest mb-3 text-center">OFERTA ÚNICA</h3>
             <div className="space-y-3 text-sm text-blue-100">
-              <p><strong className="text-white">Essencial:</strong> para quem quer o básico e adaptar o restante.</p>
-              <p><strong className="text-white">Completo (recomendado):</strong> para quem quer tudo mais pronto e organizado para 2026.</p>
+              <p>
+                Você está adquirindo o <strong className="text-white">Kit Completo 2026</strong> com acesso vitalício.
+              </p>
+              <p>
+                Inclui <strong className="text-white">todos os bônus</strong>, planejamentos editáveis e materiais adaptados (AEE).
+              </p>
             </div>
-            <p className="text-xs text-gray-400 mt-4 text-center italic">Se você está em dúvida, escolha o Completo.</p>
+            <p className="text-xs text-gray-400 mt-4 text-center italic">
+              Tudo o que você precisa em um só pacote.
+            </p>
           </div>
 
           <div className="max-w-lg mx-auto pt-8">
