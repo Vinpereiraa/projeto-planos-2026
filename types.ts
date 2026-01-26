@@ -10,6 +10,7 @@ export interface BonusItem {
   title: string;
   description: string;
   image?: string;
+  value: string;
 }
 
 export interface FaqItem {

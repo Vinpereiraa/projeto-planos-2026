@@ -1107,9 +1107,20 @@ export default function App() {
               </div>
 
               <div className="p-6 md:p-8 flex flex-col flex-grow text-center">
-                <h3 className="text-lg md:text-xl font-bold text-brand-blue mb-3 group-hover:text-brand-green transition-colors">
+                <h3 className="text-lg md:text-xl font-bold text-brand-blue mb-2 group-hover:text-brand-green transition-colors leading-tight">
                   {item.title}
                 </h3>
+                
+                {/* Price Anchor */}
+                <div className="mb-4 flex flex-col items-center gap-1">
+                   <p className="text-xs text-gray-400 font-medium uppercase tracking-wide">
+                     Valor individual: <span className="line-through decoration-red-400 decoration-2 font-bold">R$ {item.value}</span>
+                   </p>
+                   <span className="text-[10px] font-black text-white bg-green-500 px-2 py-0.5 rounded uppercase tracking-wider shadow-sm">
+                     Grátis no Kit
+                   </span>
+                </div>
+
                 <p className="text-gray-600 text-sm leading-relaxed flex-grow">
                   {item.description}
                 </p>
@@ -1142,12 +1153,18 @@ export default function App() {
             </div>
 
             <div className="p-6 md:p-8 pt-4 text-center flex flex-col items-center flex-grow relative z-10">
-              <h3 className="text-xl md:text-2xl font-bold mb-2">
-                Valor Inestimável
+              <p className="text-blue-200 text-xs font-bold uppercase tracking-widest mb-1">
+                Total em Bônus
+              </p>
+              <h3 className="text-3xl md:text-4xl font-black mb-1 text-white">
+                R$ 249,50
               </h3>
+              <div className="bg-brand-yellow text-brand-blue font-black text-sm px-3 py-1 rounded mb-4 transform -rotate-2 shadow-lg">
+                 HOJE: R$ 0,00
+              </div>
+
               <p className="text-blue-100 text-xs md:text-sm mb-6 leading-relaxed">
-                Você leva um sistema completo de gestão de sala de aula pelo
-                preço de um lanche.
+                Você leva todo esse material extra sem pagar nenhum centavo a mais no Kit Completo.
               </p>
               <Button
                 variant="secondary"

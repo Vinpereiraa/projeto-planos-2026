@@ -71,30 +71,35 @@ export const BONUS: BonusItem[] = [
     description:
       "Distribuição de conteúdos, habilidades e objetivos ao longo dos meses, facilitando a visão do ano como um todo.",
     image: bonusMonthly,
+    value: "47,90",
   },
   {
     title: "Planos Semanais",
     description:
       "Plano pronto por semana, da Educação Infantil ao 5º ano, conectando o planejamento anual à rotina da sala de aula.",
     image: bonusWeekly,
+    value: "57,90",
   },
   {
     title: "Planos Diários",
     description:
       "Modelos de planos diários com campos para objetivo, conteúdo, desenvolvimento, recursos e avaliação, já ligados à BNCC.",
     image: bonusDaily,
+    value: "47,90",
   },
   {
     title: "+500 Atividades para AEE",
     description:
       "Banco de atividades variadas para o Atendimento Educacional Especializado, cobrindo áreas sensoriais, cognitivas, motoras e de linguagem.",
     image: bonusAee,
+    value: "67,90",
   },
   {
     title: "Calendário Pedagógico 2026",
     description:
       "Calendário com datas importantes e quadros para acompanhar projetos, avaliações e habilidades ao longo do ano.",
     image: bonusCalendar,
+    value: "27,90",
   },
 ];
 
