@@ -9,6 +9,8 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-planos2
+dist-planos-de-aula
 dist-ssr
 *.local
 

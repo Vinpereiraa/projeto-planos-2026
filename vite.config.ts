@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     return {
       modulePreload: { polyfill: false },
-      base: mode === 'production' ? '/planos-de-aula/' : '/',
+      base: '/planos2/',
       server: {
         port: 3000,
         host: '0.0.0.0',

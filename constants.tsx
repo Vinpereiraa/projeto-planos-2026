@@ -26,6 +26,9 @@ import testimonial04 from "./src/assets/testimonial-04.webp";
 // Link padrão de checkout (CTAs gerais)
 export const CHECKOUT_LINK = "#oferta";
 
+export const SUPPORT_NUMBER = "555199010897";
+export const WHATSAPP_MESSAGE = "Ola, estou no site quero receber o kit de planos no whatsapp";
+
 export const FEATURES: FeatureItem[] = [
   {
     title: "Educação Infantil",
